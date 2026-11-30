@@ -1,6 +1,27 @@
 {
   "items": [
     {
+      "date": "2026-11-19",
+      "title": "Flight 15 booster abort was a safe call, SpaceX says",
+      "summary": "SpaceX says the Super Heavy booster correctly ran a safe abort while heading back for a catch and splashed down off the coast of Starbase, with recovery teams on site right after. The post replied to Mexican agency PROFEPA's reports of debris reaching Playa Bagdad.",
+      "sourceUrl": "https://x.com/SpaceX/status/2123516375805379040",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-11-17",
+      "title": "Video of the chopsticks catching Ship 42",
+      "summary": "SpaceX posted footage of the Starbase tower arms catching their first Starship. It says the tower catch is built for full, rapid reuse, with launches and landings from the same pad.",
+      "sourceUrl": "https://x.com/SpaceX/status/2122814338893332591",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-11-16",
+      "title": "Onboard and tower views of the first ship catch",
+      "summary": "SpaceX released new video of Flight 15's return, including the view from Starship 42 on final approach and the view from Mechazilla as it caught the ship.",
+      "sourceUrl": "https://x.com/SpaceX/status/2122427170328883425",
+      "sourceName": "@SpaceX on X"
+    },
+    {
       "date": "2026-11-14",
       "title": "Ship 42 caught at the Pad 2 tower",
       "summary": "SpaceX says Starship lifted off from Starbase on November 13 and, the next day, the tower arms caught the ship for the first time. The booster catch was aborted after boostback ended early.",
