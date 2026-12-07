@@ -1,6 +1,55 @@
 {
   "items": [
     {
+      "date": "2026-12-06",
+      "title": "Starship 43 completes full-duration six-engine static fire",
+      "summary": "SpaceX fired all six Raptor engines on Starship 43 for a full-duration static fire test.",
+      "sourceUrl": "https://x.com/SpaceX/status/2129625872361525345",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Super Heavy booster readied for trip to Florida",
+      "summary": "SpaceX showed a Super Heavy booster lying horizontally in the Starbase Gigabay as it gets ready to be shipped to Florida.",
+      "sourceUrl": "https://x.com/SpaceX/status/2129243969599254697",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Starship 43 single-engine static fire simulates a deorbit burn",
+      "summary": "SpaceX lit a single Raptor on Starship 43 in a static fire meant to demonstrate the ship's deorbit burn.",
+      "sourceUrl": "https://x.com/SpaceX/status/2129052493070123304",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "SpaceX offers to buy state land around Starbase",
+      "summary": "SpaceX says it has submitted an offer to buy Texas Parks and Wildlife land around the Starbase launch site, with proceeds going toward a new state park and a proposed $5 million local parks grant program. The sale needs state approval with public comment, and Boca Chica Beach itself is not included and stays public.",
+      "sourceUrl": "https://www.spacex.com/updates",
+      "sourceName": "SpaceX"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "SpaceX highlights community support for Starbase Louisiana",
+      "summary": "SpaceX said it is proud to support the people of Louisiana as it works to build Starbase Louisiana.",
+      "sourceUrl": "https://x.com/SpaceX/status/2128172114549014910",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-11-20",
+      "title": "Raptor engines on Flight 15",
+      "summary": "SpaceX shared footage of the Raptor engines that powered both Super Heavy and Starship on Flight 15.",
+      "sourceUrl": "https://x.com/SpaceX/status/2123898539352756617",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-11-20",
+      "title": "Production team poses with Starship 42",
+      "summary": "SpaceX posted a photo of members of the Starship production team with Ship 42 before its Flight 15 launch.",
+      "sourceUrl": "https://x.com/SpaceX/status/2123809508187078839",
+      "sourceName": "@SpaceX on X"
+    },
+    {
       "date": "2026-11-19",
       "title": "Flight 15 booster abort was a safe call, SpaceX says",
       "summary": "SpaceX says the Super Heavy booster correctly ran a safe abort while heading back for a catch and splashed down off the coast of Starbase, with recovery teams on site right after. The post replied to Mexican agency PROFEPA's reports of debris reaching Playa Bagdad.",
