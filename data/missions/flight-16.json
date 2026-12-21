@@ -13,9 +13,9 @@
   "launched": true,
   "complete": false,
   "status": "In flight · Booster 23 caught at the Pad 2 tower · Ship 43 in orbit",
-  "outcome": "In flight. Booster 23 was caught by the Pad 2 tower (Mechazilla). Ship 43 is in an approximately 275 km orbit ahead of payload deploy and a Pad 2 catch attempt at about T+22:32:09, around 1:46 p.m. CT on December 22.",
+  "outcome": "In flight. Booster 23 was caught by the Pad 2 tower (Mechazilla). Ship 43 is in an approximately 275 km orbit ahead of payload deploy and a Pad 2 catch attempt at about T+22:32:09, around {at:2026-12-22T19:46:05Z}.",
   "shipCatchOffsetSec": 81129,
-  "catchNote": "Booster 23 has been caught at the Pad 2 tower (Mechazilla). Ship 43 is in an approximately 275 km orbit and is targeting a Pad 2 tower catch about 22:32:09 after liftoff, around 1:46 p.m. CT on Tuesday, December 22.",
+  "catchNote": "Booster 23 has been caught at the Pad 2 tower (Mechazilla). Ship 43 is in an approximately 275 km orbit and is targeting a Pad 2 tower catch about 22:32:09 after liftoff, around {at:2026-12-22T19:46:05Z}.",
   "events": [
     {
       "id": "poll",
@@ -429,7 +429,7 @@
       "url": "https://www.spacex.com/launches/starship-flight-16"
     },
     "spacexPost": {
-      "name": "SpaceX on X: Flight 16 targeted today, 75-minute window opens 3:00 p.m. CT",
+      "name": "SpaceX on X: Flight 16 targeted today, 75-minute window opens {at:2026-12-21T21:00:00Z}",
       "url": "https://x.com/SpaceX/status/2135091171445903834"
     },
     "liftoff": {

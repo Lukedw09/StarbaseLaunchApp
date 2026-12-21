@@ -54,7 +54,7 @@
 
   <section id="history" class="panel hub-only">
     <h2>FLIGHT HISTORY</h2>
-    <p class="note" id="listSource">Every integrated Starship flight. Dates are Central Time when the time is known to the day or better.</p>
+    <p class="note" id="listSource">Every integrated Starship flight. Dates use your local timezone when the time is known to the day or better.</p>
     <div id="historyList"></div>
   </section>
 
@@ -143,7 +143,7 @@
       <button class="btn" id="editBtn">EDIT T−0</button>
     </div>
     <form id="editForm" class="editform" hidden>
-      <label>Liftoff time (Central Time, America/Chicago)
+      <label>Liftoff time (your local time)
         <input type="datetime-local" id="launchInput" step="1" required></label>
       <div class="btnrow"><button class="btn primary" type="submit">SET</button><button class="btn" type="button" id="resetLaunch">RESET TO SPACEX TARGET</button><button class="btn" type="button" id="cancelEdit">CANCEL</button></div>
       <p class="note">Use this when SpaceX announces a new T−0, a slip, or a recycle. Saved on this phone.</p>
@@ -212,7 +212,7 @@
     <div id="shipControls">
       <label class="check"><input type="checkbox" id="shipFollow" checked> <span id="shipFollowText">Follow launch time</span></label>
       <form id="shipForm" class="editform" hidden>
-        <label>Ship catch time (Central Time) <input type="datetime-local" id="shipInput" step="1"></label>
+        <label>Ship catch time (your local time) <input type="datetime-local" id="shipInput" step="1"></label>
         <div class="btnrow"><button class="btn primary" type="submit">SET</button></div>
       </form>
     </div>

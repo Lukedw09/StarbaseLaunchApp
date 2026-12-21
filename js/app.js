@@ -136,8 +136,8 @@
     if (coarse) return coarse;
     if (!isFinite(f.netMs)) return 'Date not set';
     var p = String(f.netPrecision || '').toUpperCase();
-    if (p === 'D' || p === 'DAY') return G.ctDay(f.netMs);
-    return G.ctDay(f.netMs) + ' · ' + G.ctTime(f.netMs, true);
+    if (p === 'D' || p === 'DAY') return G.localDay(f.netMs);
+    return G.localDay(f.netMs) + ' · ' + G.localTime(f.netMs, true);
   }
   function flightTitle(f) {
     if (f.flightNumber) return 'Flight ' + f.flightNumber;
@@ -158,12 +158,12 @@
     items.forEach(function (e) {
       if (e.minor && !showAll) return;
       if (e.phase !== phase) { phase = e.phase || ''; html += '<li class="phase">' + esc((phase || 'Events').toUpperCase()) + '</li>'; }
-      var day = Math.abs(e.at - launchMs) > 6 * 3600e3 ? G.ctDay(e.at) + ' ' : '';
+      var day = Math.abs(e.at - launchMs) > 6 * 3600e3 ? G.localDay(e.at) + ' ' : '';
       html += '<li class="ev' + (e.big ? ' big' : '') + (e.aborted ? ' abort' : '') + '" data-id="' + esc(e.id) + '" data-at="' + e.at + '">' +
-        '<div><div class="tt">T' + G.fmtOffset((e.at - launchMs) / 1000) + '</div><div class="ct">' + day + G.ctTime(e.at, true) + '</div></div>' +
+        '<div><div class="tt">T' + G.fmtOffset((e.at - launchMs) / 1000) + '</div><div class="local">' + day + G.localTime(e.at, true) + '</div></div>' +
         '<div><div class="lbl">' + esc(e.label) + kindTag(e) + '</div>' +
         (e.extra ? '<div class="see">' + esc(e.extra) + '.</div>' : '') +
-        (e.see ? '<div class="see">' + esc(e.see) + '</div>' : '') + '</div></li>';
+        (e.see ? '<div class="see">' + esc(G.expandLocalTimes(e.see)) + '</div>' : '') + '</div></li>';
     });
     $(listId).innerHTML = html || '<li class="note">No timeline published yet.</li>';
   }
@@ -202,7 +202,7 @@
       source = gpsLive ? 'Live GPS' : 'Last GPS fix';
       meta = coord(gps.lat, gps.lon);
       if (isFinite(gps.acc)) meta += ' ±' + Math.round(gps.acc) + ' m';
-      if (!gpsLive && gps.at) meta += ' · ' + G.ctTime(gps.at);
+      if (!gpsLive && gps.at) meta += ' · ' + G.localTime(gps.at);
     } else if (state.site === 'gps') {
       source = 'Live GPS';
       meta = (gpsError ? 'GPS unavailable (' + gpsError + '). ' : 'Waiting for a fix. ') + 'Showing ' + P.outpost.name + ' until then. ' + coord(o.lat, o.lon);
@@ -246,7 +246,7 @@
     $('targetsTbl').querySelector('tbody').innerHTML = rows;
     $('towerNote').textContent = P.tower.note + ' Tower height about 144.5 m. Distances are straight-line.';
     if ($('cNow')) $('cNow').textContent = g.speed.toFixed(0) + ' m/s';
-    if ($('catchNote')) $('catchNote').textContent = mode === 'launch' && M ? (M.catchNote || '') : '';
+    if ($('catchNote')) $('catchNote').textContent = mode === 'launch' && M ? G.expandLocalTimes(M.catchNote || '') : '';
     if ($('lookTitle')) $('lookTitle').textContent = mode === 'launch' ? 'WHERE TO LOOK' : 'VIEWING GUIDE';
   }
 
@@ -297,8 +297,8 @@
   function renderAlerts(now) {
     var html = '';
     alertEvents().forEach(function (e) {
-      html += '<li class="' + (e.at <= now ? 'done' : '') + '"><span>' + esc(e.label) + kindTag(e) + '</span><span class="when">T' + G.fmtOffset((e.at - t0()) / 1000) + '<br><span class="dim">' + G.ctTime(e.at, true) + '</span></span>' +
-        '<span class="sub">' + (e.extra ? esc(e.extra) + '. ' : '') + esc(e.see || '') + '</span></li>';
+      html += '<li class="' + (e.at <= now ? 'done' : '') + '"><span>' + esc(e.label) + kindTag(e) + '</span><span class="when">T' + G.fmtOffset((e.at - t0()) / 1000) + '<br><span class="dim">' + G.localTime(e.at, true) + '</span></span>' +
+        '<span class="sub">' + (e.extra ? esc(e.extra) + '. ' : '') + esc(G.expandLocalTimes(e.see || '')) + '</span></li>';
     });
     $('alertList').innerHTML = html || '<li class="note">No sound-arrival alerts in this flight\'s timeline.</li>';
   }
@@ -315,7 +315,7 @@
   function fire(e, test) {
     if (!state.soundAlerts) return;
     $('flashTitle').textContent = test ? 'TEST ALERT' : e.label.toUpperCase();
-    $('flashSub').textContent = test ? 'This is what a sound-arrival alert looks like.' : (e.see || '');
+    $('flashSub').textContent = test ? 'This is what a sound-arrival alert looks like.' : G.expandLocalTimes(e.see || '');
     $('flash').hidden = false;
     if (navigator.vibrate) navigator.vibrate([500, 150, 500, 150, 900]);
     beep(880, 0.25); setTimeout(function () { beep(660, 0.4); }, 300);
@@ -369,7 +369,7 @@
     return 'https://api.open-meteo.com/v1/forecast?latitude=' + P.pad.lat + '&longitude=' + P.pad.lon +
       '&current=temperature_2m,relative_humidity_2m,weather_code,cloud_cover,visibility,wind_speed_10m,wind_direction_10m,wind_gusts_10m' +
       '&hourly=temperature_2m,cloud_cover,visibility,wind_speed_10m,wind_direction_10m,wind_gusts_10m' +
-      '&daily=sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FChicago&timeformat=unixtime&forecast_days=10';
+      '&daily=sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&timeformat=unixtime&forecast_days=10';
   }
   function fetchWx() {
     if (mode !== 'launch') return;
@@ -392,8 +392,8 @@
       $('wxStatus').textContent = failed ? 'No weather yet. Connect once to cache it.' : 'Loading…';
       return;
     }
-    var c = wx.data.current, obsMs = c.time ? c.time * 1000 : wx.at, stale = failed || !navigator.onLine || Date.now() - obsMs > 45 * 60e3;
-    $('wxStatus').textContent = (stale ? 'CACHED · ' : 'LIVE · ') + 'observed ' + G.ctDay(obsMs) + ' ' + G.ctTime(obsMs) + (stale && !navigator.onLine ? ' · you are offline' : '');
+    var c = wx.data.current, obsMs = typeof c.time === 'number' ? c.time * 1000 : wx.at, stale = failed || !navigator.onLine || Date.now() - obsMs > 45 * 60e3;
+    $('wxStatus').textContent = (stale ? 'CACHED · ' : 'LIVE · ') + 'observed ' + G.localDay(obsMs) + ' ' + G.localTime(obsMs) + (stale && !navigator.onLine ? ' · you are offline' : '');
     $('wxTemp').textContent = Math.round(c.temperature_2m) + '°F';
     $('wxWind').innerHTML = Math.round(c.wind_speed_10m) + ' mph<div class="note" style="margin:2px 0 0">from ' + G.compassPoint(c.wind_direction_10m) + ' (' + deg(c.wind_direction_10m) + ')</div>';
     $('wxGust').textContent = Math.round(c.wind_gusts_10m) + ' mph';
@@ -404,13 +404,14 @@
     var d = wx.data.daily, ss = null, T0 = t0();
     if (d && d.time) for (var i = 0; i < d.time.length; i++) if (Math.abs(d.sunset[i] * 1000 - T0) < 12 * 3600e3) ss = d.sunset[i] * 1000;
     if (!ss) { var s2 = G.sunsetNear(new Date(T0), P.pad.lat, P.pad.lon); ss = s2 && +s2; }
-    $('wxSunset').textContent = ss ? G.ctDay(ss) + ' ' + G.ctTime(ss) : '—';
+    $('wxSunset').textContent = ss ? G.localDay(ss) + ' ' + G.localTime(ss) : '—';
     var rows = '';
     var slots = [['T−0', T0]];
     if (M && M.shipCatchOffsetSec) slots.push(['Ship catch', shipT()]);
     slots.forEach(function (r) {
+      if (!isFinite(r[1])) return;
       var h = hourAt(r[1]);
-      rows += '<tr><td>' + r[0] + '<br><span class="dim">' + G.ctDay(r[1]) + ' ' + G.ctTime(r[1]) + '</span></td>' +
+      rows += '<tr><td>' + r[0] + '<br><span class="dim">' + G.localDay(r[1]) + ' ' + G.localTime(r[1]) + '</span></td>' +
         (h ? '<td>' + Math.round(h.t) + '°F</td><td>' + Math.round(h.w) + ' mph ' + G.compassPoint(h.wd) + '<br><span class="dim">gust ' + Math.round(h.g) + '</span></td><td>' + Math.round(h.c) + '%</td><td>' + visTxt(h.v) + '</td>'
           : '<td colspan="4" class="dim">Outside the forecast range</td>') + '</tr>';
     });
@@ -473,7 +474,7 @@
       url = safeUrl(url);
       if (!name || !url || seen[url]) return;
       seen[url] = 1;
-      items.push('<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(name) + '</a>');
+      items.push('<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(G.expandLocalTimes(name)) + '</a>');
     }
     Object.keys(D.SOURCES).forEach(function (k) { add(D.SOURCES[k].name, D.SOURCES[k].url); });
     if (mode === 'launch' && active && active.sources) {
@@ -504,9 +505,9 @@
       $('hubClock').hidden = !precise;
       if (coarse) {
         $('hubCoarseVal').textContent = coarse.replace(/^NET\s+/, '');
-        $('nextStatus').textContent = (next.netPrecisionDetail || 'Launch Library 2 has not published a clock time.') + ' Central Time is used once a time is set.';
+        $('nextStatus').textContent = (next.netPrecisionDetail || 'Launch Library 2 has not published a clock time.') + ' Times use your local timezone once a clock time is set.';
       } else {
-        $('nextStatus').textContent = [next.statusName || next.status, 'Central Time'].filter(Boolean).join(' · ');
+        $('nextStatus').textContent = [next.statusName || next.status, G.localAbbrev(isFinite(next.netMs) ? next.netMs : Date.now())].filter(Boolean).join(' · ');
         setClock('hub', now - next.netMs, $('hubClock'));
       }
       $('nextDesc').textContent = next.missionDescription || '';
@@ -527,12 +528,12 @@
     var srcLine = ll2Source === 'network' ? 'Launch list: Launch Library 2, just loaded.'
       : ll2Source === 'cache' ? 'Launch list: the copy saved on this phone from Launch Library 2.'
       : 'Launch list: the copy bundled with this app.';
-    $('listSource').textContent = srcLine + ' A mission file overrides any field it sets. Dates in Central Time when the time is known.';
+    $('listSource').textContent = srcLine + ' A mission file overrides any field it sets. Dates use your local timezone when the time is known.';
     $('historyList').innerHTML = past.map(function (f) {
       return '<article class="card"><div class="row"><h3>' + esc(flightTitle(f)) + '</h3><span class="dim">' + esc(whenText(f)) + '</span></div>' +
         '<div class="v">' + esc(f.vehicles || 'Vehicles not listed') + '</div>' +
         (f.pad ? '<div class="note">' + esc(f.pad) + '</div>' : '') +
-        '<p class="sum">' + esc(f.outcome || f.statusName || '') + '</p></article>';
+        '<p class="sum">' + esc(G.expandLocalTimes(f.outcome || f.statusName || '')) + '</p></article>';
     }).join('') || '<p class="note">No Starship flights in the saved list.</p>';
 
     var groups = { booster: [], ship: [] };
@@ -583,7 +584,7 @@
       var url = safeUrl(n.sourceUrl);
       var src = url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(n.sourceName || 'Source') + '</a>' : esc(n.sourceName || '');
       return '<article class="card"><div class="row"><h3>' + esc(n.title || 'Update') + '</h3><span class="dim">' + esc(n.date || '') + '</span></div>' +
-        (n.summary ? '<p class="sum">' + esc(n.summary) + '</p>' : '') +
+        (n.summary ? '<p class="sum">' + esc(G.expandLocalTimes(n.summary)) + '</p>' : '') +
         (src ? '<div class="src">' + src + '</div>' : '') + '</article>';
     }).join('') : '<p class="note">No updates yet.</p>';
   }
@@ -595,14 +596,14 @@
     var custom = state.launchMs !== defaultT0();
     var over = missionOver(Date.now());
     $('launchStatus').textContent = custom ? 'T−0 SET ON THIS PHONE · CHECK SPACEX FOR UPDATES'
-      : (M.complete || M.launched ? M.status : ('NET ' + G.ctDay(defaultT0()).toUpperCase() + ' · ' + G.ctTime(defaultT0(), true)));
-    $('launchLocal').textContent = G.ctDay(t0()) + ' ' + G.ctTime(t0(), true);
+      : (M.complete || M.launched ? M.status : ('NET ' + G.localDay(defaultT0()).toUpperCase() + ' · ' + G.localTime(defaultT0(), true)));
+    $('launchLocal').textContent = G.localDay(t0()) + ' ' + G.localTime(t0(), true);
     if (over && M.shipCatchOffsetSec) {
       $('windowLabel').textContent = 'SHIP CATCH';
-      $('windowClose').textContent = G.ctDay(shipT()) + ' ' + G.ctTime(shipT());
+      $('windowClose').textContent = G.localDay(shipT()) + ' ' + G.localTime(shipT());
     } else if (M.windowMinutes) {
       $('windowLabel').textContent = 'WINDOW CLOSES';
-      $('windowClose').textContent = G.ctTime(state.launchMs + M.windowMinutes * 60e3);
+      $('windowClose').textContent = G.localTime(state.launchMs + M.windowMinutes * 60e3);
     } else {
       $('windowLabel').textContent = 'WINDOW';
       $('windowClose').textContent = '—';
@@ -616,11 +617,11 @@
     $('shipStatus').textContent = !hasShip ? 'NO SHIP-CATCH TIME IN THE MISSION FILE'
       : (!state.shipFollow ? 'SET ON THIS PHONE' : (over ? (M.status || 'COMPLETE') : ('PLANNED · T' + G.fmtOffset(M.shipCatchOffsetSec) + ' FROM LIFTOFF')));
     $('shipWhenLabel').textContent = over ? 'CATCH TIME' : 'CATCH (EST.)';
-    $('shipLocal').textContent = hasShip ? (G.ctDay(shipT()) + ' ' + G.ctTime(shipT(), true)) : '—';
+    $('shipLocal').textContent = hasShip ? (G.localDay(shipT()) + ' ' + G.localTime(shipT(), true)) : '—';
     $('shipFollow').checked = !!state.shipFollow;
     $('shipForm').hidden = !!state.shipFollow || !hasShip;
     $('shipFollowText').textContent = hasShip ? ('Follow launch time (T' + G.fmtOffset(M.shipCatchOffsetSec) + ' from liftoff)') : 'Follow launch time';
-    $('shipPadNote').textContent = M.catchNote || '';
+    $('shipPadNote').textContent = G.expandLocalTimes(M.catchNote || '');
     var spacex = (EVENTS || []).some(function (e) { return e.kind === 'spacex' || e.kind === 'computed' || e.kind === 'estimate'; });
     $('timelineNote').textContent = spacex
       ? 'Times from the mission file. SpaceX marks its rows approximate. COMPUTED rows use your distance. ESTIMATE rows are not from SpaceX. Ship-return rows follow the ship-catch clock.'
@@ -638,7 +639,7 @@
     updateTimelineClasses(Date.now());
     setClock('clk', Date.now() - t0(), $('mainClock'));
     if (M.shipCatchOffsetSec) setClock('s', Date.now() - shipT(), $('shipClock'));
-    $('nowLocal').textContent = G.ctTime(Date.now(), true);
+    $('nowLocal').textContent = G.localTime(Date.now(), true);
     $('met').textContent = Date.now() >= t0() ? 'T' + G.fmtOffset((Date.now() - t0()) / 1000) : 'not launched';
     renderAlerts(Date.now());
     if (wx) renderWx(!navigator.onLine);
@@ -684,7 +685,7 @@
     if (mode === 'launch' && M) {
       setClock('clk', now - t0(), $('mainClock'));
       if (M.shipCatchOffsetSec) setClock('s', now - shipT(), $('shipClock'));
-      $('nowLocal').textContent = G.ctTime(now, true);
+      $('nowLocal').textContent = G.localTime(now, true);
       $('met').textContent = now >= t0() ? 'T' + G.fmtOffset((now - t0()) / 1000) : 'not launched';
       if (state.hold) renderTimeline();
       updateTimelineClasses(now);
@@ -707,7 +708,7 @@
     document.querySelectorAll('[data-shift]').forEach(function (b) {
       b.onclick = function () { if (!M) return; state.launchMs += +b.dataset.shift * 1000; save(); evSig = ''; renderAll(); };
     });
-    $('editBtn').onclick = function () { if (!M) return; $('launchInput').value = G.utcToCtWall(t0()); $('editForm').hidden = false; };
+    $('editBtn').onclick = function () { if (!M) return; $('launchInput').value = G.utcToWall(t0()); $('editForm').hidden = false; };
     $('cancelEdit').onclick = function () { $('editForm').hidden = true; };
     $('resetLaunch').onclick = function () {
       if (!M) return;
@@ -715,17 +716,17 @@
     };
     $('editForm').onsubmit = function (e) {
       e.preventDefault();
-      var ms = G.ctWallToUtc($('launchInput').value);
+      var ms = G.wallToUtc($('launchInput').value);
       if (isFinite(ms)) { state.launchMs = ms; state.hold = null; save(); $('editForm').hidden = true; evSig = ''; renderAll(); }
     };
     $('shipFollow').onchange = function () {
       state.shipFollow = this.checked;
-      if (!this.checked) { state.shipMs = state.shipMs || shipT(); $('shipInput').value = G.utcToCtWall(state.shipMs); }
+      if (!this.checked) { state.shipMs = state.shipMs || shipT(); $('shipInput').value = G.utcToWall(state.shipMs); }
       save(); evSig = ''; renderAll();
     };
     $('shipForm').onsubmit = function (e) {
       e.preventDefault();
-      var ms = G.ctWallToUtc($('shipInput').value);
+      var ms = G.wallToUtc($('shipInput').value);
       if (isFinite(ms)) { state.shipMs = ms; save(); evSig = ''; renderAll(); }
     };
     $('showMinor').onchange = function () { state.showMinor = this.checked; save(); evSig = ''; renderAll(); };

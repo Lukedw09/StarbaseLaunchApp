@@ -13,9 +13,9 @@
   "launched": true,
   "complete": true,
   "status": "Complete · Ship 42 caught at the Pad 2 tower · booster lost offshore",
-  "outcome": "Launch success. Ship 42 caught by the Pad 2 tower chopsticks at about 3:20 p.m. CST on Nov 14, the first Starship upper-stage catch. Booster B22 was lost offshore: boostback ended early on a low-fuel-mass alarm, and the flight termination system fired after the landing burn.",
+  "outcome": "Launch success. Ship 42 caught by the Pad 2 tower chopsticks at about {at:2026-11-14T21:19:34Z}, the first Starship upper-stage catch. Booster B22 was lost offshore: boostback ended early on a low-fuel-mass alarm, and the flight termination system fired after the landing burn.",
   "shipCatchOffsetSec": 81154,
-  "catchNote": "Flight 15 is complete. Ship 42 was caught by the Pad 2 tower chopsticks at about 3:20 PM CST on Sat Nov 14, after 14 orbits. The first Starship upper-stage catch. Booster B22 was lost: boostback ended early on a low-fuel-mass alarm, it diverted offshore, and it was destroyed just above the water in the Gulf about 6.5 min after liftoff. The root cause is under investigation. Pad 1 is under reconstruction.",
+  "catchNote": "Flight 15 is complete. Ship 42 was caught by the Pad 2 tower chopsticks at about {at:2026-11-14T21:19:34Z}, after 14 orbits. The first Starship upper-stage catch. Booster B22 was lost: boostback ended early on a low-fuel-mass alarm, it diverted offshore, and it was destroyed just above the water in the Gulf about 6.5 min after liftoff. The root cause is under investigation. Pad 1 is under reconstruction.",
   "events": [
     {
       "id": "poll",
@@ -413,7 +413,7 @@
       "label": "SHIP CATCH",
       "kind": "spacex",
       "big": true,
-      "see": "Caught. The Pad 2 tower chopsticks caught Ship 42 at about 3:20 PM CST, after 14 orbits. The first Starship upper-stage catch."
+      "see": "Caught. The Pad 2 tower chopsticks caught Ship 42 at about {at:2026-11-14T21:19:34Z}, after 14 orbits. The first Starship upper-stage catch."
     },
     {
       "id": "snd_scatch",
