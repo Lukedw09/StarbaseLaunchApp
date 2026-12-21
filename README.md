@@ -11,7 +11,7 @@ The name and the site stay the same. There is no specs or math page.
 The tabs at the top, in normal mode:
 
 ### Next
-A countdown to the next Starship flight, in **Central Time**, plus that flight's timeline.
+A countdown to the next Starship flight, in **your local time**, plus that flight's timeline.
 
 If Launch Library 2 only has a month, quarter, or year (a placeholder, not a clock time), the page shows **NET June 2027** style text and does not count down to midnight on the last day of that period. The timeline appears once a real T−0 exists.
 
@@ -81,6 +81,8 @@ Each file is one flight. Matching to a Launch Library 2 launch, in order: `ll2Id
 | `catchNote` | Shown on Look and Ship catch during launch day. |
 | `events` | Timeline rows. Replaces LL2 when present. |
 | `sources` | Map of `{ "name": "...", "url": "https://..." }` cited in the footer. |
+
+Clock times on the page use the viewer's local timezone. In `outcome`, `catchNote`, an event `see` line, a source `name`, or a news `summary`, write `{at:2026-12-21T21:13:56Z}` for a clock time. The page replaces that token with the local date, time, and timezone abbreviation. The ISO value stays the UTC instant.
 
 An event row:
 

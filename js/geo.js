@@ -3,7 +3,6 @@
   'use strict';
   var R = 6371008.8; // mean Earth radius, m
   var D2R = Math.PI / 180, R2D = 180 / Math.PI;
-  var TZ = 'America/Chicago';
 
   function norm360(a) { a = a % 360; return a < 0 ? a + 360 : a; }
 
@@ -63,45 +62,60 @@
     return { az: norm360(az * R2D), el: el * R2D };
   }
 
-  // Sunset (sun centre at -0.833 deg) on the local afternoon of `date`, by bisection.
+  // Sunset (sun centre at -0.833 deg) on the site's afternoon of `date`, by bisection.
+  // The window follows longitude (15° per hour), so a viewer in another timezone still gets Starbase sunset.
+  function siteOffsetMs(lon) { return Math.round((+lon || 0) / 15) * 3600e3; }
+  function siteMidnightUtc(date, lon) {
+    var off = siteOffsetMs(lon);
+    var shifted = new Date(date.getTime() + off);
+    return Date.UTC(shifted.getUTCFullYear(), shifted.getUTCMonth(), shifted.getUTCDate()) - off;
+  }
   function sunsetNear(date, lat, lon) {
-    var noon = new Date(date.getTime()); // search 12:00..23:59 local-ish window around given date
-    var startMs = ctMidnightUtc(date) + 12 * 3600e3, endMs = startMs + 10 * 3600e3;
+    var startMs = siteMidnightUtc(date, lon) + 12 * 3600e3, endMs = startMs + 10 * 3600e3;
     var f = function (ms) { return sunPosition(new Date(ms), lat, lon).el + 0.833; };
     if (f(startMs) < 0 || f(endMs) > 0) return null;
     for (var i = 0; i < 40; i++) { var mid = (startMs + endMs) / 2; if (f(mid) > 0) startMs = mid; else endMs = mid; }
     return new Date((startMs + endMs) / 2);
   }
 
-  // ---- Central Time helpers ----
-  var fmtParts = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  function ctParts(ms) {
-    var o = {}; fmtParts.formatToParts(new Date(ms)).forEach(function (p) { o[p.type] = p.value; });
-    return { y: +o.year, mo: +o.month, d: +o.day, h: +o.hour % 24, mi: +o.minute, s: +o.second };
-  }
-  function ctOffsetMs(ms) { var p = ctParts(ms); return Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s) - Math.floor(ms / 1000) * 1000; }
-  // "2026-11-13T16:45" (Central wall time) -> UTC ms
-  function ctWallToUtc(str) {
+  // Display and datetime-local edits use the runtime timezone. Instants stay UTC milliseconds.
+  // Intl is called with no timeZone option, so the browser (or Node TZ) supplies the zone.
+  function wallToUtc(str) {
     var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?/.exec(str || '');
     if (!m) return NaN;
-    var guess = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0));
-    var utc = guess - ctOffsetMs(guess);
-    return guess - ctOffsetMs(utc);
+    return new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)).getTime();
   }
-  function utcToCtWall(ms) {
-    var p = ctParts(ms), z = function (n) { return (n < 10 ? '0' : '') + n; };
-    return p.y + '-' + z(p.mo) + '-' + z(p.d) + 'T' + z(p.h) + ':' + z(p.mi) + ':' + z(p.s);
+  function utcToWall(ms) {
+    var d = new Date(ms);
+    if (!isFinite(d.getTime())) return '';
+    var z = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + 'T' + z(d.getHours()) + ':' + z(d.getMinutes()) + ':' + z(d.getSeconds());
   }
-  function ctMidnightUtc(date) { var p = ctParts(date.getTime()); return ctWallToUtc(p.y + '-' + String(p.mo).padStart(2, '0') + '-' + String(p.d).padStart(2, '0') + 'T00:00'); }
-  function ctAbbrev(ms) {
-    var s = new Intl.DateTimeFormat('en-US', { timeZone: TZ, timeZoneName: 'short' }).format(new Date(ms));
-    return (s.split(' ').pop()) || 'CT';
+  function localAbbrev(ms) {
+    if (!isFinite(ms)) return '';
+    var parts = new Intl.DateTimeFormat(undefined, { hour: 'numeric', timeZoneName: 'short' }).formatToParts(new Date(ms));
+    for (var i = 0; i < parts.length; i++) if (parts[i].type === 'timeZoneName') return parts[i].value;
+    return '';
   }
-  var fmtTime = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit', second: '2-digit' });
-  var fmtTimeShort = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
-  var fmtDay = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short', month: 'short', day: 'numeric' });
-  function ctTime(ms, withSec) { return (withSec ? fmtTime : fmtTimeShort).format(new Date(ms)) + ' ' + ctAbbrev(ms); }
-  function ctDay(ms) { return fmtDay.format(new Date(ms)); }
+  var fmtTime = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', second: '2-digit', timeZoneName: 'short' });
+  var fmtTimeShort = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+  var fmtDay = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+  function localTime(ms, withSec) {
+    if (!isFinite(ms)) return '—';
+    return (withSec ? fmtTime : fmtTimeShort).format(new Date(ms));
+  }
+  function localDay(ms) {
+    if (!isFinite(ms)) return '—';
+    return fmtDay.format(new Date(ms));
+  }
+  // "{at:2026-12-21T21:13:56Z}" in stored copy becomes the viewer's local clock time.
+  function expandLocalTimes(text) {
+    return String(text == null ? '' : text).replace(/\{at:([^}]+)\}/g, function (_, iso) {
+      var ms = Date.parse(String(iso).trim());
+      if (!isFinite(ms)) return '';
+      return localDay(ms) + ' ' + localTime(ms, true);
+    });
+  }
 
   // Signed T-clock: returns {sign:'-'|'+', d, h, m, s}
   function tclock(deltaMs) {
@@ -116,11 +130,14 @@
     return (sec < 0 ? '−' : '+') + z(h) + ':' + z(m) + ':' + z(x);
   }
 
-  root.SBGeo = {
+  var api = {
     distance: distance, bearing: bearing, compassPoint: compassPoint, norm360: norm360,
     speedOfSound: speedOfSound, windAlong: windAlong, soundDelay: soundDelay, elevationAngle: elevationAngle,
     sunPosition: sunPosition, sunsetNear: sunsetNear,
-    ctWallToUtc: ctWallToUtc, utcToCtWall: utcToCtWall, ctTime: ctTime, ctDay: ctDay, ctAbbrev: ctAbbrev,
-    tclock: tclock, fmtOffset: fmtOffset, TZ: TZ
+    wallToUtc: wallToUtc, utcToWall: utcToWall, localTime: localTime, localDay: localDay, localAbbrev: localAbbrev,
+    expandLocalTimes: expandLocalTimes,
+    tclock: tclock, fmtOffset: fmtOffset
   };
+  root.SBGeo = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

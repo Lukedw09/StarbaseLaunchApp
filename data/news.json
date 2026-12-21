@@ -17,21 +17,21 @@
     {
       "date": "2026-12-21",
       "title": "Starship Flight 16 lifts off from Starbase",
-      "summary": "SpaceX reported liftoff of Starship Flight 16 from Starbase at 3:13:56 p.m. CT.",
+      "summary": "SpaceX reported liftoff of Starship Flight 16 from Starbase at {at:2026-12-21T21:13:56Z}.",
       "sourceUrl": "https://x.com/SpaceX/status/2135121847352004900",
       "sourceName": "@SpaceX on X"
     },
     {
       "date": "2026-12-21",
       "title": "Starship Flight 16 targeted for today",
-      "summary": "SpaceX says Starship Flight 16 is targeted to lift off from Starbase later today during a 75-minute window that opens at 3:00 p.m. CT. Live coverage of the mission begins about 40 minutes before launch.",
+      "summary": "SpaceX says Starship Flight 16 is targeted to lift off from Starbase later today during a 75-minute window that opens at {at:2026-12-21T21:00:00Z}. Live coverage of the mission begins about 40 minutes before launch.",
       "sourceUrl": "https://x.com/SpaceX/status/2135091171445903834",
       "sourceName": "@SpaceX on X"
     },
     {
       "date": "2026-12-20",
       "title": "Flight 16 launch attempt scrubbed by ground-side propellant leak",
-      "summary": "SpaceX says a significant leak in its ground-side propellant system during Flight 16 propellant load led flight controllers to abort the operation. It is targeting the next attempt on Monday, December 21, in the same 75-minute window opening at 3:00 p.m. CT.",
+      "summary": "SpaceX says a significant leak in its ground-side propellant system during Flight 16 propellant load led flight controllers to abort the operation. It is targeting the next attempt on Monday, December 21, in the same 75-minute window opening at {at:2026-12-21T21:00:00Z}.",
       "sourceUrl": "https://x.com/SpaceX/status/2134762953823904135",
       "sourceName": "@SpaceX on X"
     },
@@ -206,7 +206,7 @@
     {
       "date": "2026-11-13",
       "title": "Flight 15 lifts off from Pad 2",
-      "summary": "Spaceflight Now reported liftoff at 4:47 p.m. CST, a booster divert offshore, and Ship 42 returning the next afternoon for the tower catch.",
+      "summary": "Spaceflight Now reported liftoff at {at:2026-11-13T22:47:00Z}, a booster divert offshore, and Ship 42 returning the next afternoon for the tower catch.",
       "sourceUrl": "https://spaceflightnow.com/2026/11/13/live-coverage-starship-flight-15-attempts-to-recover-full-vehicle-in-double-launch-pad-catch/",
       "sourceName": "Spaceflight Now"
     }
