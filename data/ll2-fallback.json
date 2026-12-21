@@ -1,9 +1,228 @@
 {
   "source": "Launch Library 2",
   "sourceUrl": "https://ll.thespacedevs.com/2.2.0/launch/?rocket__configuration__name=Starship",
-  "fetchedAt": "2026-11-15T20:30:00Z",
+  "fetchedAt": "2026-12-21T19:35:00Z",
   "note": "Trimmed Starship launches bundled so the page still renders if Launch Library 2 is unreachable. The app refetches and caches a fresh copy in the browser.",
   "launches": [
+    {
+      "ll2Id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+      "url": "https://ll.thespacedevs.com/2.2.0/launch/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
+      "slug": "starship-starlink-group-31-3-starship-flight-16",
+      "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+      "net": "2026-12-21T21:00:00Z",
+      "netPrecision": "MIN",
+      "netPrecisionDetail": "The T-0 is accurate to the minute. SpaceX lists a 75-minute window opening at 3:00 p.m. CT.",
+      "windowStart": "2026-12-21T21:00:00Z",
+      "windowEnd": "2026-12-21T22:15:00Z",
+      "status": "Go",
+      "statusName": "Go for Launch",
+      "statusDetail": "Current T-0 confirmed by official or reliable sources.",
+      "failreason": "",
+      "provider": "SpaceX",
+      "missionName": "Starlink Group 31-3 (Starship Flight 16)",
+      "missionDescription": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. Flight 16 will attempt to return and catch both Starship and the Super Heavy booster at the launch site. Starship will deliver 24 Starlink V3 satellites to orbit. Each Starlink V3 satellite will add 1 Terabit of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship's heatshield.",
+      "pad": "Orbital Launch Pad 2",
+      "location": "SpaceX Starbase, TX, USA",
+      "configuration": "Starship V3",
+      "booster": "Booster 23",
+      "boosterLanding": "The Super Heavy Booster 23 will attempt a return back to the launch site at Starbase.",
+      "boosterLandingSuccess": null,
+      "ship": "S43",
+      "shipLanding": "Ship 43 will attempt to return to its launch site at Starbase.",
+      "shipLandingSuccess": null,
+      "timeline": [
+        {
+          "t": "-PT50M",
+          "label": "Launch director verifies go for propellant load",
+          "abbrev": "GO for Prop Load"
+        },
+        {
+          "t": "-PT36M5S",
+          "label": "Start of liquid oxygen loading in the second stage",
+          "abbrev": "Stage 2 LOX Load"
+        },
+        {
+          "t": "-PT35M53S",
+          "label": "Start of liquid oxygen loading in the first stage",
+          "abbrev": "Stage 1 LOX Load"
+        },
+        {
+          "t": "-PT34M54S",
+          "label": "Start of liquid methane loading in the second stage",
+          "abbrev": "Stage 2 LNG Load"
+        },
+        {
+          "t": "-PT33M55S",
+          "label": "Start of liquid methane loading in the first stage",
+          "abbrev": "Stage 1 LNG Load"
+        },
+        {
+          "t": "-PT21M40S",
+          "label": "Start of engine chilling",
+          "abbrev": "Engine Chill"
+        },
+        {
+          "t": "-PT2M50S",
+          "label": "End of propellant loading in the first stage",
+          "abbrev": "Stage 1 Propellant Load Complete"
+        },
+        {
+          "t": "-PT2M10S",
+          "label": "End of propellant loading in the second stage",
+          "abbrev": "Stage 2 Propellant Load Complete"
+        },
+        {
+          "t": "-PT30S",
+          "label": "Launch director verifies go for launch",
+          "abbrev": "GO for Launch"
+        },
+        {
+          "t": "-PT17S",
+          "label": "Activation of the flame deflector ahead of engine ignition",
+          "abbrev": "Flame Deflector Activation"
+        },
+        {
+          "t": "-PT3S",
+          "label": "Start of the engine ignition sequence",
+          "abbrev": "Ignition"
+        },
+        {
+          "t": "P0D",
+          "label": "Excitement guaranteed",
+          "abbrev": "Excitement Guaranteed"
+        },
+        {
+          "t": "P0D",
+          "label": "First upwards movement of the rocket",
+          "abbrev": "Liftoff"
+        },
+        {
+          "t": "PT58S",
+          "label": "Maximum dynamic pressure",
+          "abbrev": "Max-Q"
+        },
+        {
+          "t": "PT2M18S",
+          "label": "Cut-off of the main engine",
+          "abbrev": "MECO"
+        },
+        {
+          "t": "PT2M20S",
+          "label": "Separation of the second stage from the first",
+          "abbrev": "Stage 2 Separation"
+        },
+        {
+          "t": "PT2M25S",
+          "label": "Start of the booster boostback burn",
+          "abbrev": "Booster Boostback Burn Startup"
+        },
+        {
+          "t": "PT3M2S",
+          "label": "End of the booster boostback burn",
+          "abbrev": "Booster Boostback Burn Shutdown"
+        },
+        {
+          "t": "PT6M4S",
+          "label": "Start of the first stage landing burn",
+          "abbrev": "Stage 1 Landing Burn"
+        },
+        {
+          "t": "PT6M29S",
+          "label": "Landing of the first stage",
+          "abbrev": "Stage 1 Landing"
+        },
+        {
+          "t": "PT8M8S",
+          "label": "First cut-off of the second engine",
+          "abbrev": "SECO-1"
+        },
+        {
+          "t": "PT25M56S",
+          "label": "The spacecraft ignites it's engines to insert itself into orbit",
+          "abbrev": "Orbital Insertion Burn Start"
+        },
+        {
+          "t": "PT26M16S",
+          "label": "The spacecraft cuts its engines after inserting itself into orbit",
+          "abbrev": "Orbital Insertion Burn End"
+        },
+        {
+          "t": "PT34M47S",
+          "label": "Start of the payload deployment sequence",
+          "abbrev": "Payload Deployment Sequence Start"
+        },
+        {
+          "t": "PT1H15M10S",
+          "label": "End of the payload deployment sequence.",
+          "abbrev": "Payload Deployment Sequence End"
+        },
+        {
+          "t": "PT1H27M36S",
+          "label": "Check spacecraft health in case an early abort is needed",
+          "abbrev": "Starship Return Check"
+        },
+        {
+          "t": "PT7H2M53S",
+          "label": "Check spacecraft health in case an early abort is needed",
+          "abbrev": "Starship Return Check"
+        },
+        {
+          "t": "PT20H38M32S",
+          "label": "Check spacecraft health in case an early abort is needed",
+          "abbrev": "Starship Return Check"
+        },
+        {
+          "t": "PT21H35M27S",
+          "label": "Start of the ship's deorbit burn",
+          "abbrev": "Deorbit Burn Start"
+        },
+        {
+          "t": "PT21H35M37S",
+          "label": "End of the ship's deorbit burn",
+          "abbrev": "Deorbit Burn End"
+        },
+        {
+          "t": "PT22H10M1S",
+          "label": "Start of the atmospheric re-entry",
+          "abbrev": "Atmospheric Entry"
+        },
+        {
+          "t": "PT22H29M7S",
+          "label": "Starship passing through the transonic regime",
+          "abbrev": "Starship Transonic"
+        },
+        {
+          "t": "PT22H29M47S",
+          "label": "Starship reaches a subsonic velocity",
+          "abbrev": "Starship Subsonic"
+        },
+        {
+          "t": "PT22H31M51S",
+          "label": "Start of the Starship orbital stage landing burn",
+          "abbrev": "Starship Landing Burn"
+        },
+        {
+          "t": "PT22H31M52S",
+          "label": "Flip maneuver to set the orientation for landing",
+          "abbrev": "Landing Flip"
+        },
+        {
+          "t": "PT22H32M1S",
+          "label": "Landing of the Starship orbital stage",
+          "abbrev": "Starship Landing"
+        },
+        {
+          "t": "PT22H32M8S",
+          "label": "Landing of the Starship orbital stage",
+          "abbrev": "Starship Landing"
+        },
+        {
+          "t": "PT22H32M9S",
+          "label": "Starship is caught by the tower",
+          "abbrev": "Starship Catch"
+        }
+      ]
+    },
     {
       "ll2Id": "0f867f0c-5422-4d44-93b8-d7faaae7019b",
       "url": "https://ll.thespacedevs.com/2.2.0/launch/0f867f0c-5422-4d44-93b8-d7faaae7019b/",
@@ -20,7 +239,7 @@
       "failreason": "",
       "provider": "SpaceX",
       "missionName": "Starlink Group 31-2 (Starship Flight 15)",
-      "missionDescription": "15th test flight of the two-stage Starship launch vehicle and 4th flight of Starship V3. Second Starship flight to deploy satellites (a group of Starlink satellites known as Starlink Group 31-2) into stable Low Earth Orbit and first ever to attempt returning the Starship 2nd stage back to the launch site.\r \r The ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r \r The booster\u2019s primary test objective on Flight 15 will be executing a successful launch, ascent, stage separation, boostback burn, and landing by pad arms catching. This will also be the 1st Starship V3 booster to attempt returning to its launch site.\r \r Starship will deliver 26 Starlink V3 satellites to orbit for the second time, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship\u2019s heatshield and transmit imagery down to operators.",
+      "missionDescription": "15th test flight of the two-stage Starship launch vehicle and 4th flight of Starship V3. Second Starship flight to deploy satellites (a group of Starlink satellites known as Starlink Group 31-2) into stable Low Earth Orbit and first ever to attempt returning the Starship 2nd stage back to the launch site.\r \r The ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r \r The booster’s primary test objective on Flight 15 will be executing a successful launch, ascent, stage separation, boostback burn, and landing by pad arms catching. This will also be the 1st Starship V3 booster to attempt returning to its launch site.\r \r Starship will deliver 26 Starlink V3 satellites to orbit for the second time, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
       "pad": "Orbital Launch Pad 2",
       "location": "SpaceX Starbase, TX, USA",
       "configuration": "Starship V3",
@@ -239,7 +458,7 @@
       "failreason": "",
       "provider": "SpaceX",
       "missionName": "Starlink Group 31-1 (Starship Flight 14)",
-      "missionDescription": "14th test flight of the two-stage Starship launch vehicle. 3rd flight of Starship V3 and the first Starship flight to deploy satellites (a group of Starlink satellites known as Starlink Group 31-1) into stable Low Earth Orbit.\r \r The ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 6 orbits around the planet for nearly 10 hours, with splashdown targeted in the Pacific Ocean west of Chile.\r \r The booster\u2019s primary test objective on Flight 14 will be executing a successful launch, ascent, stage separation, boostback burn, and landing burn at an offshore landing point in the Gulf.\r \r Starship will deliver 26 Starlink V3 satellites to orbit for the first time, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation.",
+      "missionDescription": "14th test flight of the two-stage Starship launch vehicle. 3rd flight of Starship V3 and the first Starship flight to deploy satellites (a group of Starlink satellites known as Starlink Group 31-1) into stable Low Earth Orbit.\r \r The ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 6 orbits around the planet for nearly 10 hours, with splashdown targeted in the Pacific Ocean west of Chile.\r \r The booster’s primary test objective on Flight 14 will be executing a successful launch, ascent, stage separation, boostback burn, and landing burn at an offshore landing point in the Gulf.\r \r Starship will deliver 26 Starlink V3 satellites to orbit for the first time, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation.",
       "pad": "Orbital Launch Pad 2",
       "location": "SpaceX Starbase, TX, USA",
       "configuration": "Starship V3",
@@ -443,7 +662,7 @@
       "failreason": "",
       "provider": "SpaceX",
       "missionName": "Flight 13",
-      "missionDescription": "13th test flight of the two-stage Starship launch vehicle. Second flight of Starship V3.\r \r For the first time, Starship will carry 20 V3 Starlink satellites to space, which will extend solar arrays and antennas and will attempt to connect with ground stations in South Africa and the larger Starlink constellation via high-capacity lasers. \r \r 6 of the satellites have been modified with a suite of cameras to scan Starship\u2019s heat shield and transmit imagery down to operators to continue testing methods of analyzing Starship\u2019s heat shield readiness for return to launch site on future missions. Several tiles on Starship have been painted white to simulate missing tiles and serve as imaging targets in the test.",
+      "missionDescription": "13th test flight of the two-stage Starship launch vehicle. Second flight of Starship V3.\r \r For the first time, Starship will carry 20 V3 Starlink satellites to space, which will extend solar arrays and antennas and will attempt to connect with ground stations in South Africa and the larger Starlink constellation via high-capacity lasers. \r \r 6 of the satellites have been modified with a suite of cameras to scan Starship’s heat shield and transmit imagery down to operators to continue testing methods of analyzing Starship’s heat shield readiness for return to launch site on future missions. Several tiles on Starship have been painted white to simulate missing tiles and serve as imaging targets in the test.",
       "pad": "Orbital Launch Pad 2",
       "location": "SpaceX Starbase, TX, USA",
       "configuration": "Starship V3",
@@ -632,7 +851,7 @@
       "failreason": "",
       "provider": "SpaceX",
       "missionName": "Flight 12",
-      "missionDescription": "12th test flight of the two-stage Starship launch vehicle. Maiden Flight of Starship V3.\r \r The flight test\u2019s primary goal will be to demonstrate each of these new pieces in the flight environment for the first time, with each element of the Starship architecture featuring significant redesigns to enable full and rapid reuse that incorporate learnings from years of development and test.\r \r The Starship upper stage will target multiple in-space and reentry objectives, including a payload deployment of 20 Starlink simulators, similar in size to next-generation Starlink V3 satellites, and two specially modified Starlink satellites. The two modified satellites will test hardware planned for Starlink V3 and will attempt to scan Starship\u2019s heat shield and transmit imagery down to operators to test methods of analyzing Starship\u2019s heat shield readiness for return to launch site on future missions. Several tiles on Starship have been painted white to simulate missing tiles and serve as imaging targets in the test. The Starlink simulators will be on the same suborbital trajectory as Starship. A relight of a single Raptor engine while in space is also planned.\r \r For Starship entry, a single heat shield tile has been intentionally removed to measure the aerodynamic load differences on adjacent tiles when there is a tile missing. Finally, the ship will perform experimental actions tested on previous flight tests, including a maneuver to intentionally stress the structural limits of the vehicle\u2019s rear flaps and a dynamic banking maneuver to mimic the trajectory that future missions returning to Starbase will fly.",
+      "missionDescription": "12th test flight of the two-stage Starship launch vehicle. Maiden Flight of Starship V3.\r \r The flight test’s primary goal will be to demonstrate each of these new pieces in the flight environment for the first time, with each element of the Starship architecture featuring significant redesigns to enable full and rapid reuse that incorporate learnings from years of development and test.\r \r The Starship upper stage will target multiple in-space and reentry objectives, including a payload deployment of 20 Starlink simulators, similar in size to next-generation Starlink V3 satellites, and two specially modified Starlink satellites. The two modified satellites will test hardware planned for Starlink V3 and will attempt to scan Starship’s heat shield and transmit imagery down to operators to test methods of analyzing Starship’s heat shield readiness for return to launch site on future missions. Several tiles on Starship have been painted white to simulate missing tiles and serve as imaging targets in the test. The Starlink simulators will be on the same suborbital trajectory as Starship. A relight of a single Raptor engine while in space is also planned.\r \r For Starship entry, a single heat shield tile has been intentionally removed to measure the aerodynamic load differences on adjacent tiles when there is a tile missing. Finally, the ship will perform experimental actions tested on previous flight tests, including a maneuver to intentionally stress the structural limits of the vehicle’s rear flaps and a dynamic banking maneuver to mimic the trajectory that future missions returning to Starbase will fly.",
       "pad": "Orbital Launch Pad 2",
       "location": "SpaceX Starbase, TX, USA",
       "configuration": "Starship V3",
@@ -2467,7 +2686,7 @@
       "status": "Failure",
       "statusName": "Launch Failure",
       "statusDetail": "Either the launch vehicle did not reach orbit, or the payload(s) failed to separate.",
-      "failreason": "After liftoff, the vehicle sustained fires from leaking propellant in the aft end of the Super Heavy booster, severing connection with the vehicle\u2019s primary flight computer. This led to a loss of communications to most of the booster engines and eventually control of the vehicle. After the second stage failed to separate from the first stage, the vehicle reached an apogee of ~39km before tumbling downwards until the flight termination system was activated.\r \r Unexpected severe damage was also imparted on the launch pad.",
+      "failreason": "After liftoff, the vehicle sustained fires from leaking propellant in the aft end of the Super Heavy booster, severing connection with the vehicle’s primary flight computer. This led to a loss of communications to most of the booster engines and eventually control of the vehicle. After the second stage failed to separate from the first stage, the vehicle reached an apogee of ~39km before tumbling downwards until the flight termination system was activated.\r \r Unexpected severe damage was also imparted on the launch pad.",
       "provider": "SpaceX",
       "missionName": "Integrated Flight Test",
       "missionDescription": "Maiden flight of the two-stage Starship launch vehicle. The booster was supposed to separate 170 seconds into flight and return to land approximately 32 km off the shore in the Gulf of Mexico. The second stage would have followed a suborbital trajectory and performed an unpowered splashdown approximately 100 km off the northwest coast of Kauai (Hawaii). A launch failure was experienced before stage separation.",

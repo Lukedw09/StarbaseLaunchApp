@@ -51,13 +51,14 @@ test('the page exposes the manifest and the iOS install tags', function () {
 });
 
 test('shell files exist and the cache name drops the previous cache', function () {
-  assert.equal(P.CACHE, 'sbla-shell-v9');
+  assert.equal(P.CACHE, 'sbla-shell-v10');
   assert.equal(P.WX_CACHE, 'sbla-wx');
   P.SHELL.forEach(function (item) {
     if (item === '/') return;
     assert.equal(fs.existsSync(path.join(root, item.slice(1))), true, item);
   });
-  assert.deepEqual(P.cachesToDelete(['sbla-v8', 'sbla-shell-v9', 'sbla-wx', 'other']), ['sbla-v8', 'other']);
+  assert.equal(P.SHELL.indexOf('/data/missions/flight-16.json') !== -1, true);
+  assert.deepEqual(P.cachesToDelete(['sbla-v8', 'sbla-shell-v9', 'sbla-shell-v10', 'sbla-wx', 'other']), ['sbla-v8', 'sbla-shell-v9', 'other']);
   const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   assert.match(worker, /importScripts\('\/js\/pwa\.js'\)/);
   assert.match(worker, /skipWaiting/);
@@ -73,7 +74,7 @@ test('home-screen mode queries stay on the shell, and flight data stays network-
   assert.equal(P.cachePath(origin + '/index.html?mode=hub', origin), '/');
   assert.equal(P.cachePath(origin + '/', origin), '/');
 
-  ['/data/news.json', '/data/vehicles.json', '/data/ll2-fallback.json', '/data/missions/index.json', '/data/missions/flight-15.json'].forEach(function (item) {
+  ['/data/news.json', '/data/vehicles.json', '/data/ll2-fallback.json', '/data/missions/index.json', '/data/missions/flight-15.json', '/data/missions/flight-16.json'].forEach(function (item) {
     assert.equal(P.handlePlan(origin + item, origin, 'GET'), 'network-first-data', item);
     assert.equal(P.cachePath(origin + item, origin), item);
   });

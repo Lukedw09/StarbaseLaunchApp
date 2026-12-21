@@ -4,6 +4,11 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const F = require('../js/flights.js');
 const flight15 = require('../data/missions/flight-15.json');
+const flight16 = require('../data/missions/flight-16.json');
+const missionIndex = require('../data/missions/index.json');
+const fallback = require('../data/ll2-fallback.json');
+const vehicles = require('../data/vehicles.json');
+const news = require('../data/news.json');
 
 const HOUR = 60 * 60 * 1000;
 
@@ -222,4 +227,82 @@ test('Launch Library 2 timeline offsets parse to seconds', function () {
   assert.equal(F.parseDuration('PT2M19S'), 2 * 60 + 19);
   assert.equal(F.parseDuration('PT22H32M34S'), 22 * 3600 + 32 * 60 + 34);
   assert.equal(F.parseDuration('nope'), null);
+});
+
+test('Flight 16 mission file is the Dec 21 launch-day companion', function () {
+  assert.equal(flight16.flightNumber, 16);
+  assert.equal(flight16.archived, false);
+  assert.equal(flight16.launched, false);
+  assert.equal(flight16.complete, false);
+  assert.equal(flight16.net, '2026-12-21T21:00:00Z');
+  assert.equal(flight16.netPrecision, 'MIN');
+  assert.equal(flight16.windowMinutes, 75);
+  assert.equal(flight16.vehicles, 'Super Heavy B23 · Ship S43');
+  assert.equal(flight16.pad, 'Orbital Launch Pad 2 · Starbase, TX');
+  assert.equal(flight16.shipCatchOffsetSec, 81129);
+  assert.match(flight16.catchNote, /T\+06:29/);
+  assert.match(flight16.catchNote, /T\+22:32:09/);
+  assert.equal(flight16.sources.spacex.url, 'https://www.spacex.com/launches/starship-flight-16');
+  assert.equal(flight16.sources.spacexPost.url, 'https://x.com/SpaceX/status/2135091171445903834');
+  assert.ok(missionIndex.files.includes('flight-16.json'));
+
+  const official = flight16.events.filter(function (e) { return e.kind === 'spacex'; });
+  assert.ok(official.some(function (e) { return e.id === 'liftoff' && e.t === 0; }));
+  assert.ok(official.some(function (e) { return e.id === 'bcatch' && e.t === 389; }));
+  assert.ok(official.some(function (e) { return e.id === 'scatch' && e.t === 0 && e.anchor === 'ship'; }));
+  assert.ok(flight16.events.some(function (e) { return e.kind === 'computed' && e.id === 'snd_liftoff'; }));
+  assert.ok(flight16.events.some(function (e) { return e.kind === 'estimate'; }));
+  assert.equal(flight16.events.some(function (e) { return e.kind === 'll2'; }), false);
+
+  const t0 = Date.parse(flight16.net);
+  const duringWindow = Date.parse('2026-12-21T19:35:00Z');
+  const decorated = F.decorate(flight16);
+  assert.equal(F.inLaunchWindow(duringWindow, t0), true);
+  assert.equal(F.selectLaunchDayFlight([decorated], duringWindow).id, 'flight-16');
+  assert.equal(F.decideMode('', [decorated], duringWindow).mode, 'launch');
+});
+
+test('offline fallback and Flight 16 mission file agree on today\'s attempt', function () {
+  const bundled = fallback.launches.find(function (launch) { return launch.ll2Id === flight16.ll2Id; });
+  assert.ok(bundled);
+  assert.equal(bundled.slug, flight16.slug);
+  assert.equal(bundled.net, '2026-12-21T21:00:00Z');
+  assert.equal(bundled.windowStart, '2026-12-21T21:00:00Z');
+  assert.equal(bundled.windowEnd, '2026-12-21T22:15:00Z');
+  assert.equal(bundled.booster, 'Booster 23');
+  assert.equal(bundled.ship, 'S43');
+
+  const staleLl2 = Object.assign({}, bundled, {
+    net: '2026-12-21T21:10:35Z',
+    netPrecision: 'SEC'
+  });
+  const cat = F.buildCatalog([staleLl2].concat(fallback.launches.filter(function (launch) {
+    return launch.ll2Id !== flight16.ll2Id;
+  })), [flight15, flight16]);
+  const merged = cat.find(function (f) { return f.flightNumber === 16; });
+  assert.ok(merged);
+  assert.equal(merged.id, 'flight-16');
+  assert.equal(merged.net, '2026-12-21T21:00:00Z');
+  assert.equal(merged.netPrecision, 'MIN');
+  assert.equal(merged.vehicles, 'Super Heavy B23 · Ship S43');
+  assert.equal(merged.events.some(function (e) { return e.kind === 'll2'; }), false);
+  assert.ok(merged.events.some(function (e) { return e.kind === 'spacex' && e.id === 'bcatch'; }));
+
+  const now = Date.parse('2026-12-21T19:35:00Z');
+  assert.equal(F.selectNextFlight(cat, now).flightNumber, 16);
+  assert.equal(F.decideMode('', cat, now).mode, 'launch');
+  assert.equal(F.decideMode('', cat, now).flight.id, 'flight-16');
+});
+
+test('vehicles and news include the Dec 21 Flight 16 update', function () {
+  assert.equal(vehicles.updated, '2026-12-21');
+  ['B23', 'S43', 'B24'].forEach(function (id) {
+    const vehicle = vehicles.vehicles.find(function (v) { return v.id === id; });
+    assert.ok(vehicle, id);
+    assert.equal(vehicle.image, undefined);
+    assert.ok(vehicle.sources && vehicle.sources.length);
+  });
+  assert.equal(news.items[0].sourceUrl, 'https://x.com/SpaceX/status/2135091171445903834');
+  assert.equal(news.items[0].date, '2026-12-21');
+  assert.ok(news.items.length <= 30);
 });

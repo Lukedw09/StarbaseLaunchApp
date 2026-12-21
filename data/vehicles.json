@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-15",
+  "updated": "2026-12-21",
   "note": "Hand-maintained. The app only reads this file. It does not fill vehicles from Launch Library 2. Add a source link for every vehicle you edit.",
   "vehicles": [
     {
@@ -247,6 +247,43 @@
         {
           "name": "SpaceX \u2014 Starship Flight 15",
           "url": "https://www.spacex.com/launches/starship-flight-15"
+        }
+      ]
+    },
+    {
+      "id": "B23",
+      "role": "booster",
+      "serial": "B23",
+      "name": "Super Heavy Booster 23",
+      "block": "Block 3",
+      "status": "Assigned",
+      "flights": [
+        16
+      ],
+      "summary": "Assigned to Flight 16. Completed a full-duration static fire on December 12, 2026, ahead of the planned catch attempt at the Pad 2 tower.",
+      "sources": [
+        {
+          "name": "SpaceX — Starship Flight 16",
+          "url": "https://www.spacex.com/launches/starship-flight-16"
+        },
+        {
+          "name": "SpaceX on X: Super Heavy Booster 23 full-duration static fire",
+          "url": "https://x.com/SpaceX/status/2131794819584491979"
+        }
+      ]
+    },
+    {
+      "id": "B24",
+      "role": "booster",
+      "serial": "B24",
+      "name": "Super Heavy Booster 24",
+      "block": "Block 3",
+      "status": "Processing",
+      "summary": "At Florida LC-39A / Gigabay. Completed its first propellant load on the LC-39A Starship pad on December 19, 2026, then returned to the Florida Gigabay for engine installs ahead of a planned static fire in January.",
+      "sources": [
+        {
+          "name": "SpaceX on X: Super Heavy Booster 24 first propellant load on LC-39A",
+          "url": "https://x.com/SpaceX/status/2134459230656864631"
         }
       ]
     },
@@ -529,6 +566,28 @@
         {
           "name": "SpaceX \u2014 Starship Flight 15",
           "url": "https://www.spacex.com/launches/starship-flight-15"
+        }
+      ]
+    },
+    {
+      "id": "S43",
+      "role": "ship",
+      "serial": "S43",
+      "name": "Ship 43",
+      "block": "Block 3",
+      "status": "Assigned",
+      "flights": [
+        16
+      ],
+      "summary": "Assigned to Flight 16. Completed a six-engine full-duration static fire on December 6, 2026, ahead of the planned return and catch at Starbase.",
+      "sources": [
+        {
+          "name": "SpaceX — Starship Flight 16",
+          "url": "https://www.spacex.com/launches/starship-flight-16"
+        },
+        {
+          "name": "SpaceX on X: Starship 43 six-engine full-duration static fire",
+          "url": "https://x.com/SpaceX/status/2129625872361525345"
         }
       ]
     }

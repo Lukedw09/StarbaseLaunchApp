@@ -7,7 +7,7 @@
 (function (root) {
   'use strict';
 
-  var CACHE = 'sbla-shell-v9';
+  var CACHE = 'sbla-shell-v10';
   var WX_CACHE = 'sbla-wx';
 
   var SHELL = [
@@ -30,6 +30,7 @@
     '/data/ll2-fallback.json',
     '/data/missions/index.json',
     '/data/missions/flight-15.json',
+    '/data/missions/flight-16.json',
     '/assets/vehicles/b7.webp',
     '/assets/vehicles/b12.webp',
     '/assets/vehicles/s24.webp',

@@ -40,7 +40,7 @@ The tabs are the original companion: **Count**, **Timeline**, **Look**, **Sound*
 
 To preview the companion when a flight is not in that window, open `?mode=launch`. To force the hub even inside the window, open `?mode=hub`.
 
-Flight 15 is the first mission file, [`data/missions/flight-15.json`](data/missions/flight-15.json). It is archived. Its SpaceX timeline, including the **COMPUTED** and **ESTIMATE** rows, is kept there and wins over Launch Library 2.
+Flight 15 is archived in [`data/missions/flight-15.json`](data/missions/flight-15.json). Flight 16 is the current launch-day file, [`data/missions/flight-16.json`](data/missions/flight-16.json). Each SpaceX timeline, including the **COMPUTED** and **ESTIMATE** rows, is kept in its mission file and wins over Launch Library 2.
 
 ## Where the flight list comes from
 
@@ -56,7 +56,7 @@ A trimmed copy is saved in `localStorage` under `sbla.ll2.v1` and reused for **o
 `data/missions/index.json` lists the files to load:
 
 ```json
-{ "files": ["flight-15.json"] }
+{ "files": ["flight-15.json", "flight-16.json"] }
 ```
 
 Each file is one flight. Matching to a Launch Library 2 launch, in order: `ll2Id`, then `slug`, then `flightNumber`. A file that matches none of them is added as its own flight, which is how you can list a flight before LL2 does.
@@ -143,7 +143,7 @@ Hand-edited. The app only reads it.
 
 Leave `image` off when you do not have a photo whose caption names that serial and whose license allows reuse here with credit. The card then shows a steel booster or ship silhouette. Do not point `image` at a hotlinked URL.
 
-The page sorts each group by serial number, highest first. The seeded list is flown vehicles only, cited to the [list of Starship launches](https://en.wikipedia.org/wiki/List_of_Starship_launches) for Flights 1–14 and to [SpaceX's Flight 15 page](https://www.spacex.com/launches/starship-flight-15) for B22 and S42. Add vehicles still in the yard when you have a source.
+The page sorts each group by serial number, highest first. Flown vehicles are cited to the [list of Starship launches](https://en.wikipedia.org/wiki/List_of_Starship_launches) for Flights 1–14 and to [SpaceX's Flight 15 page](https://www.spacex.com/launches/starship-flight-15) for B22 and S42. B23, S43, and B24 are cited to SpaceX Flight 16 and related @SpaceX posts. Add vehicles still in the yard when you have a source.
 
 ## Image credits
 
@@ -228,7 +228,7 @@ Cloudflare Workers Builds deploys the repo as static assets (`wrangler.jsonc`). 
 npm test
 ```
 
-They cover the 48-hour / 6-hour window, coarse dates staying on the hub, mission-file fields overriding Launch Library 2 (including the archived Flight 15 timeline), and the installable app: manifest, icons, and which requests the service worker caches.
+They cover the 48-hour / 6-hour window, coarse dates staying on the hub, mission-file fields overriding Launch Library 2 (including the archived Flight 15 timeline and the Flight 16 launch-day file), and the installable app: manifest, icons, and which requests the service worker caches.
 
 ## License
 
