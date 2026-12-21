@@ -256,19 +256,19 @@
       "serial": "B23",
       "name": "Super Heavy Booster 23",
       "block": "Block 3",
-      "status": "Assigned",
+      "status": "Caught",
       "flights": [
         16
       ],
-      "summary": "Assigned to Flight 16. Completed a full-duration static fire on December 12, 2026, ahead of the planned catch attempt at the Pad 2 tower.",
+      "summary": "Flew Flight 16 on December 21, 2026. Caught by the Pad 2 tower arms (Mechazilla) after boostback.",
       "sources": [
+        {
+          "name": "SpaceX on X: Super Heavy has been caught by Mechazilla",
+          "url": "https://x.com/SpaceX/status/2135123539711697034"
+        },
         {
           "name": "SpaceX — Starship Flight 16",
           "url": "https://www.spacex.com/launches/starship-flight-16"
-        },
-        {
-          "name": "SpaceX on X: Super Heavy Booster 23 full-duration static fire",
-          "url": "https://x.com/SpaceX/status/2131794819584491979"
         }
       ]
     },
@@ -575,19 +575,19 @@
       "serial": "S43",
       "name": "Ship 43",
       "block": "Block 3",
-      "status": "Assigned",
+      "status": "In orbit",
       "flights": [
         16
       ],
-      "summary": "Assigned to Flight 16. Completed a six-engine full-duration static fire on December 6, 2026, ahead of the planned return and catch at Starbase.",
+      "summary": "Lifted off on Flight 16 on December 21, 2026 and reached an approximately 275 km orbit. Targeting a Pad 2 tower catch.",
       "sources": [
+        {
+          "name": "SpaceX on X: Starship is now orbiting Earth",
+          "url": "https://x.com/SpaceX/status/2135128499014787518"
+        },
         {
           "name": "SpaceX — Starship Flight 16",
           "url": "https://www.spacex.com/launches/starship-flight-16"
-        },
-        {
-          "name": "SpaceX on X: Starship 43 six-engine full-duration static fire",
-          "url": "https://x.com/SpaceX/status/2129625872361525345"
         }
       ]
     }

@@ -7,14 +7,15 @@
   "name": "Starship Flight 16",
   "vehicles": "Super Heavy B23 · Ship S43",
   "pad": "Orbital Launch Pad 2 · Starbase, TX",
-  "net": "2026-12-21T21:00:00Z",
-  "netPrecision": "MIN",
+  "net": "2026-12-21T21:13:56Z",
+  "netPrecision": "SEC",
   "windowMinutes": 75,
-  "launched": false,
+  "launched": true,
   "complete": false,
-  "status": "Go · 75-minute window opens 3:00 p.m. CT",
+  "status": "In flight · Booster 23 caught at the Pad 2 tower · Ship 43 in orbit",
+  "outcome": "In flight. Booster 23 was caught by the Pad 2 tower (Mechazilla). Ship 43 is in an approximately 275 km orbit ahead of payload deploy and a Pad 2 catch attempt at about T+22:32:09, around 1:46 p.m. CT on December 22.",
   "shipCatchOffsetSec": 81129,
-  "catchNote": "Flight 16 plans to catch both stages at the Pad 2 tower. Super Heavy Booster 23 is planned to return for a tower catch at about T+06:29. Ship 43 is planned to return for a tower catch at about T+22:32:09, around 1:32 p.m. CT on Tuesday, December 22 if liftoff is at 3:00 p.m. CT. SpaceX will only attempt the ship catch if the flight control team has confirmed the systems needed for reentry, the landing burn, and tower approach are healthy.",
+  "catchNote": "Booster 23 has been caught at the Pad 2 tower (Mechazilla). Ship 43 is in an approximately 275 km orbit and is targeting a Pad 2 tower catch about 22:32:09 after liftoff, around 1:46 p.m. CT on Tuesday, December 22.",
   "events": [
     {
       "id": "poll",
@@ -212,7 +213,7 @@
       "label": "BOOSTER CATCH",
       "kind": "spacex",
       "big": true,
-      "see": "Planned tower catch of Booster 23 at about T+06:29. Watch the chopsticks close on the booster."
+      "see": "Caught. The Pad 2 tower arms (Mechazilla) caught Booster 23."
     },
     {
       "id": "snd_bcatch",
@@ -430,6 +431,18 @@
     "spacexPost": {
       "name": "SpaceX on X: Flight 16 targeted today, 75-minute window opens 3:00 p.m. CT",
       "url": "https://x.com/SpaceX/status/2135091171445903834"
+    },
+    "liftoff": {
+      "name": "SpaceX on X: Liftoff of Starship",
+      "url": "https://x.com/SpaceX/status/2135121847352004900"
+    },
+    "boosterCatch": {
+      "name": "SpaceX on X: Super Heavy has been caught by Mechazilla",
+      "url": "https://x.com/SpaceX/status/2135123539711697034"
+    },
+    "orbit": {
+      "name": "SpaceX on X: Starship is now orbiting Earth",
+      "url": "https://x.com/SpaceX/status/2135128499014787518"
     },
     "ll2": {
       "name": "Launch Library 2: Orbital Launch Pad 2 (pad 235)",

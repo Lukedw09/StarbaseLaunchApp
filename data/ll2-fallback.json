@@ -1,7 +1,7 @@
 {
   "source": "Launch Library 2",
   "sourceUrl": "https://ll.thespacedevs.com/2.2.0/launch/?rocket__configuration__name=Starship",
-  "fetchedAt": "2026-12-21T19:35:00Z",
+  "fetchedAt": "2026-12-21T21:47:00Z",
   "note": "Trimmed Starship launches bundled so the page still renders if Launch Library 2 is unreachable. The app refetches and caches a fresh copy in the browser.",
   "launches": [
     {
@@ -9,14 +9,14 @@
       "url": "https://ll.thespacedevs.com/2.2.0/launch/82873f6f-dc68-46bd-a3cb-456a3871ed27/",
       "slug": "starship-starlink-group-31-3-starship-flight-16",
       "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-      "net": "2026-12-21T21:00:00Z",
-      "netPrecision": "MIN",
-      "netPrecisionDetail": "The T-0 is accurate to the minute. SpaceX lists a 75-minute window opening at 3:00 p.m. CT.",
+      "net": "2026-12-21T21:13:56Z",
+      "netPrecision": "SEC",
+      "netPrecisionDetail": "The T-0 is accurate to the second.",
       "windowStart": "2026-12-21T21:00:00Z",
       "windowEnd": "2026-12-21T22:15:00Z",
-      "status": "Go",
-      "statusName": "Go for Launch",
-      "statusDetail": "Current T-0 confirmed by official or reliable sources.",
+      "status": "In Flight",
+      "statusName": "Launch in Flight",
+      "statusDetail": "The launch vehicle is in flight.",
       "failreason": "",
       "provider": "SpaceX",
       "missionName": "Starlink Group 31-3 (Starship Flight 16)",
@@ -25,10 +25,10 @@
       "location": "SpaceX Starbase, TX, USA",
       "configuration": "Starship V3",
       "booster": "Booster 23",
-      "boosterLanding": "The Super Heavy Booster 23 will attempt a return back to the launch site at Starbase.",
-      "boosterLandingSuccess": null,
+      "boosterLanding": "The Super Heavy Booster 23 was caught by the Pad 2 tower.",
+      "boosterLandingSuccess": true,
       "ship": "S43",
-      "shipLanding": "Ship 43 will attempt to return to its launch site at Starbase.",
+      "shipLanding": "Ship 43 is in orbit and is targeting a return to its launch site at Starbase.",
       "shipLandingSuccess": null,
       "timeline": [
         {
