@@ -1,6 +1,76 @@
 {
   "items": [
     {
+      "date": "2026-12-20",
+      "title": "Flight 16 launch attempt scrubbed by ground-side propellant leak",
+      "summary": "SpaceX says a significant leak in its ground-side propellant system during Flight 16 propellant load led flight controllers to abort the operation. It is targeting the next attempt on Monday, December 21, in the same 75-minute window opening at 3:00 p.m. CT.",
+      "sourceUrl": "https://x.com/SpaceX/status/2134762953823904135",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Raptors that flew on Starship 42 fired again at McGregor",
+      "summary": "SpaceX says several Raptor engines that returned on Starship 42 have already been fired again at its McGregor test site to gather data on reuse.",
+      "sourceUrl": "https://x.com/SpaceX/status/2134750602529775668",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Flight 16 to try catching both Starship and Super Heavy",
+      "summary": "SpaceX says Flight 16 will attempt to return and catch both the Starship upper stage and the Super Heavy booster at the launch site, building on the first successful ship catch.",
+      "sourceUrl": "https://x.com/SpaceX/status/2134749114353009114",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Booster 24 completes first propellant load on the LC-39A Starship pad",
+      "summary": "SpaceX's Cape team loaded propellant into Super Heavy Booster 24 on the Starship pad at LC-39A for the first time. The booster returns to the Florida Gigabay for engine installs ahead of a planned static fire in January.",
+      "sourceUrl": "https://x.com/SpaceX/status/2134459230656864631",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Starship rolls to the Starbase pad for Flight 16 stacking",
+      "summary": "SpaceX moved the Starship upper stage to the launch pad at Starbase to be stacked ahead of Flight 16.",
+      "sourceUrl": "https://x.com/SpaceX/status/2134363928826159404",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Super Heavy moves to the Starbase pad ahead of Flight 16",
+      "summary": "SpaceX moved the Super Heavy booster to the pad at Starbase ahead of Starship Flight 16.",
+      "sourceUrl": "https://x.com/SpaceX/status/2133995501670592889",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Booster 24 placed on the LC-39A launch mount",
+      "summary": "SpaceX showed Super Heavy Booster 24 on the launch mount at pad 39A at NASA's Kennedy Space Center in Florida.",
+      "sourceUrl": "https://x.com/SpaceX/status/2133734313174729170",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Booster 24 transported to Launch Complex 39A",
+      "summary": "SpaceX transported Super Heavy Booster 24 to LC-39A at Kennedy Space Center for initial checkouts, with the first propellant loading operation targeted for Friday.",
+      "sourceUrl": "https://x.com/SpaceX/status/2133620207138586924",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Booster 24 vertical in the Florida Gigabay ahead of pad tests",
+      "summary": "SpaceX says Super Heavy Booster 24 is vertical and in pre-test processing inside the Gigabay in Florida, ahead of a vertical trip to the 39A Starship pad for tests including the first propellant load on the new pad.",
+      "sourceUrl": "https://x.com/SpaceX/status/2133251222199275728",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Flight 16 targeted for as early as December 20",
+      "summary": "A month after the first Starship catch, SpaceX said Flight 16 was targeting launch as early as Sunday, December 20, pending regulatory approval.",
+      "sourceUrl": "https://x.com/SpaceX/status/2132551060375933140",
+      "sourceName": "@SpaceX on X"
+    },
+    {
       "date": "2026-12-13",
       "title": "Super Heavy booster arrives at Kennedy Space Center",
       "summary": "SpaceX says a Super Heavy booster has reached NASA's Kennedy Space Center, a step toward the first Starship launch from Florida.",
