@@ -51,14 +51,14 @@ test('the page exposes the manifest and the iOS install tags', function () {
 });
 
 test('shell files exist and the cache name drops the previous cache', function () {
-  assert.equal(P.CACHE, 'sbla-shell-v12');
+  assert.equal(P.CACHE, 'sbla-shell-v13');
   assert.equal(P.WX_CACHE, 'sbla-wx');
   P.SHELL.forEach(function (item) {
     if (item === '/') return;
     assert.equal(fs.existsSync(path.join(root, item.slice(1))), true, item);
   });
   assert.equal(P.SHELL.indexOf('/data/missions/flight-16.json') !== -1, true);
-  assert.deepEqual(P.cachesToDelete(['sbla-v8', 'sbla-shell-v11', 'sbla-shell-v12', 'sbla-wx', 'other']), ['sbla-v8', 'sbla-shell-v11', 'other']);
+  assert.deepEqual(P.cachesToDelete(['sbla-v8', 'sbla-shell-v12', 'sbla-shell-v13', 'sbla-wx', 'other']), ['sbla-v8', 'sbla-shell-v12', 'other']);
   const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   assert.match(worker, /importScripts\('\/js\/pwa\.js'\)/);
   assert.match(worker, /skipWaiting/);

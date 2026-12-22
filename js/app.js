@@ -512,7 +512,7 @@
       }
       $('nextDesc').textContent = next.missionDescription || '';
       if (!precise) {
-        $('nextNote').textContent = 'No clock time yet, so there is no countdown and no timeline. Launch-day mode starts 48 hours before a real T−0 and stays up until 6 hours after liftoff.';
+        $('nextNote').textContent = 'No clock time yet, so there is no countdown and no timeline. Launch-day mode starts 48 hours before a real T−0 and stays up until 6 hours after liftoff, or through a planned ship catch plus 6 hours while the flight is still unfinished.';
         $('nextList').innerHTML = '';
       } else {
         $('nextNote').textContent = next.manual && (next.events || []).some(function (e) { return e.kind && e.kind !== 'll2'; })

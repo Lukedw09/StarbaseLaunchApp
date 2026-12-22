@@ -7,7 +7,7 @@
 (function (root) {
   'use strict';
 
-  var CACHE = 'sbla-shell-v12';
+  var CACHE = 'sbla-shell-v13';
   var WX_CACHE = 'sbla-wx';
 
   var SHELL = [

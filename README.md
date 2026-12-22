@@ -1,6 +1,6 @@
 # StarbaseLaunchApp
 
-**An unofficial Starship hub for Starbase, Texas.** Between flights it is a phone-friendly info page: the next flight, every Starship flight so far, a hand-kept vehicle list, a viewing guide, and news. From 48 hours before a real T−0 until 6 hours after liftoff it switches to the launch-day companion (countdown, timeline, where to look, sound, weather, ship catch).
+**An unofficial Starship hub for Starbase, Texas.** Between flights it is a phone-friendly info page: the next flight, every Starship flight so far, a hand-kept vehicle list, a viewing guide, and news. From 48 hours before a real T−0 until 6 hours after liftoff it switches to the launch-day companion (countdown, timeline, where to look, sound, weather, ship catch). An unfinished flight with a planned ship catch stays on launch day through that catch plus the same 6-hour buffer.
 
 > **Unofficial fan app.** It isn't affiliated with or endorsed by SpaceX or Rocket Ranch. All times are approximate and change often, so always go by official SpaceX updates and on-site staff.
 
@@ -33,6 +33,7 @@ The companion opens on its own when the current time is inside this window for a
 
 - opens **48 hours before** T−0
 - closes **6 hours after** liftoff
+- if the flight is still not `complete` and has a `shipCatchOffsetSec`, stays open through the planned ship catch plus **6 hours**
 
 Month, quarter, and year placeholders do not open it.
 
@@ -230,7 +231,7 @@ Cloudflare Workers Builds deploys the repo as static assets (`wrangler.jsonc`). 
 npm test
 ```
 
-They cover the 48-hour / 6-hour window, coarse dates staying on the hub, mission-file fields overriding Launch Library 2 (including the archived Flight 15 timeline and the Flight 16 launch-day file), and the installable app: manifest, icons, and which requests the service worker caches.
+They cover the 48-hour / 6-hour window, the longer window for an unfinished orbital flight with a ship catch, coarse dates staying on the hub, mission-file fields overriding Launch Library 2 (including the archived Flight 15 timeline and the Flight 16 launch-day file), and the installable app: manifest, icons, and which requests the service worker caches.
 
 ## License
 
