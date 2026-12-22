@@ -12,9 +12,21 @@
   var PRECISE = { SEC: 1, SECOND: 1, MIN: 1, MINUTE: 1, HR: 1, H: 1, HOUR: 1, D: 1, DAY: 1 };
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-  function isLaunchWindow(nowMs, t0Ms) {
+  // Post-liftoff close is T+6h. An unfinished flight with a planned ship catch
+  // stays open through that catch plus the same 6-hour buffer. A completed
+  // flight keeps the normal T+6h close so it does not linger on launch day.
+  function launchWindowEndMs(t0Ms, flight) {
+    var end = t0Ms + LAUNCH_AFTER_MS;
+    if (!flight || flight.complete) return end;
+    var catchSec = flight.shipCatchOffsetSec;
+    if (catchSec == null || !isFinite(catchSec) || catchSec <= 0) return end;
+    var catchEnd = t0Ms + catchSec * 1000 + LAUNCH_AFTER_MS;
+    return catchEnd > end ? catchEnd : end;
+  }
+
+  function isLaunchWindow(nowMs, t0Ms, flight) {
     if (!isFinite(nowMs) || !isFinite(t0Ms)) return false;
-    return nowMs >= t0Ms - LAUNCH_BEFORE_MS && nowMs <= t0Ms + LAUNCH_AFTER_MS;
+    return nowMs >= t0Ms - LAUNCH_BEFORE_MS && nowMs <= launchWindowEndMs(t0Ms, flight);
   }
 
   function isPrecisePrecision(prec, net) {
@@ -290,7 +302,7 @@
 
   function selectLaunchDayFlight(flights, nowMs) {
     var hits = (flights || []).filter(function (f) {
-      return isFinite(f.netMs) && isPrecisePrecision(f.netPrecision, f.net) && isLaunchWindow(nowMs, f.netMs);
+      return isFinite(f.netMs) && isPrecisePrecision(f.netPrecision, f.net) && isLaunchWindow(nowMs, f.netMs, f);
     });
     hits.sort(function (a, b) {
       var aAfter = nowMs >= a.netMs ? 0 : 1;
@@ -368,6 +380,7 @@
     LAUNCH_AFTER_MS: LAUNCH_AFTER_MS,
     CACHE_TTL_MS: CACHE_TTL_MS,
     inLaunchWindow: isLaunchWindow,
+    launchWindowEndMs: launchWindowEndMs,
     isPrecisePrecision: isPrecisePrecision,
     flightNumberFromText: flightNumberFromText,
     parseDuration: parseDuration,

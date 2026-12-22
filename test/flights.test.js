@@ -265,6 +265,78 @@ test('Flight 16 mission file is the Dec 21 launch-day companion', function () {
   assert.equal(F.decideMode('', [decorated], duringWindow).mode, 'launch');
 });
 
+test('an unfinished orbital flight stays on launch day through ship catch plus 6 hours', function () {
+  const decorated = F.decorate(flight16);
+  const t0 = Date.parse(flight16.net);
+  const catchMs = t0 + flight16.shipCatchOffsetSec * 1000;
+  const at16h = t0 + 16 * HOUR;
+  const afterCatch = catchMs + 30 * 60 * 1000;
+  const catchBufferEnd = catchMs + F.LAUNCH_AFTER_MS;
+
+  assert.equal(F.inLaunchWindow(at16h, t0), false);
+  assert.equal(F.inLaunchWindow(at16h, t0, decorated), true);
+  assert.equal(F.launchWindowEndMs(t0, decorated), catchBufferEnd);
+  assert.equal(F.selectLaunchDayFlight([decorated], at16h).id, 'flight-16');
+  assert.equal(F.decideMode('', [decorated], at16h).mode, 'launch');
+  assert.equal(F.decideMode('', [decorated], at16h).flight.id, 'flight-16');
+  assert.equal(F.decideMode('hub', [decorated], at16h).mode, 'hub');
+  assert.equal(F.selectNextFlight([decorated], at16h), null);
+
+  assert.equal(F.selectLaunchDayFlight([decorated], afterCatch).id, 'flight-16');
+  assert.equal(F.decideMode('', [decorated], afterCatch).mode, 'launch');
+  assert.equal(F.inLaunchWindow(catchBufferEnd, t0, decorated), true);
+  assert.equal(F.selectLaunchDayFlight([decorated], catchBufferEnd).id, 'flight-16');
+  assert.equal(F.inLaunchWindow(catchBufferEnd + 1, t0, decorated), false);
+  assert.equal(F.selectLaunchDayFlight([decorated], catchBufferEnd + 1), null);
+  assert.equal(F.decideMode('', [decorated], catchBufferEnd + 1).mode, 'hub');
+});
+
+test('a completed orbital flight leaves launch day after the normal 6-hour window', function () {
+  const t0 = Date.parse(flight15.net);
+  const complete15 = F.decorate(flight15);
+  const at2h = t0 + 2 * HOUR;
+  const at16h = t0 + 16 * HOUR;
+  const afterNormal = t0 + F.LAUNCH_AFTER_MS + 1;
+
+  assert.equal(complete15.complete, true);
+  assert.ok(complete15.shipCatchOffsetSec > 6 * 3600);
+  assert.equal(F.launchWindowEndMs(t0, complete15), t0 + F.LAUNCH_AFTER_MS);
+  assert.equal(F.selectLaunchDayFlight([complete15], at2h).id, 'flight-15');
+  assert.equal(F.decideMode('', [complete15], at2h).mode, 'launch');
+  assert.equal(F.inLaunchWindow(afterNormal, t0, complete15), false);
+  assert.equal(F.selectLaunchDayFlight([complete15], afterNormal), null);
+  assert.equal(F.decideMode('', [complete15], afterNormal).mode, 'hub');
+  assert.equal(F.selectLaunchDayFlight([complete15], at16h), null);
+  assert.equal(F.decideMode('', [complete15], at16h).mode, 'hub');
+
+  const markedComplete = F.decorate(Object.assign({}, flight16, { complete: true }));
+  const f16t0 = Date.parse(flight16.net);
+  assert.equal(F.selectLaunchDayFlight([markedComplete], f16t0 + 16 * HOUR), null);
+  assert.equal(F.decideMode('', [markedComplete], f16t0 + 16 * HOUR).mode, 'hub');
+  assert.equal(F.selectLaunchDayFlight([markedComplete], f16t0 + 2 * HOUR).id, 'flight-16');
+});
+
+test('a flight without a ship catch keeps the 6-hour post-liftoff window', function () {
+  const t0 = Date.parse('2026-09-28T12:48:59Z');
+  const suborbital = F.decorate({
+    id: 'flight-14',
+    flightNumber: 14,
+    name: 'Starship Flight 14',
+    net: '2026-09-28T12:48:59Z',
+    netPrecision: 'SEC',
+    launched: true,
+    complete: false
+  });
+  assert.equal(suborbital.shipCatchOffsetSec, null);
+  assert.equal(F.launchWindowEndMs(t0, suborbital), t0 + F.LAUNCH_AFTER_MS);
+  assert.equal(F.inLaunchWindow(t0 + 6 * HOUR, t0, suborbital), true);
+  assert.equal(F.selectLaunchDayFlight([suborbital], t0 + 5 * HOUR).id, 'flight-14');
+  assert.equal(F.decideMode('', [suborbital], t0 + 5 * HOUR).mode, 'launch');
+  assert.equal(F.inLaunchWindow(t0 + 6 * HOUR + 1, t0, suborbital), false);
+  assert.equal(F.selectLaunchDayFlight([suborbital], t0 + 6 * HOUR + 1), null);
+  assert.equal(F.decideMode('', [suborbital], t0 + 16 * HOUR).mode, 'hub');
+});
+
 test('offline fallback and Flight 16 mission file agree on today\'s attempt', function () {
   const bundled = fallback.launches.find(function (launch) { return launch.ll2Id === flight16.ll2Id; });
   assert.ok(bundled);
@@ -298,6 +370,15 @@ test('offline fallback and Flight 16 mission file agree on today\'s attempt', fu
   assert.equal(F.selectNextFlight(cat, now).flightNumber, 16);
   assert.equal(F.decideMode('', cat, now).mode, 'launch');
   assert.equal(F.decideMode('', cat, now).flight.id, 'flight-16');
+
+  const onOrbit = Date.parse('2026-12-22T13:41:00Z');
+  assert.equal(merged.complete, false);
+  assert.equal(merged.shipCatchOffsetSec, 81129);
+  assert.equal(F.selectLaunchDayFlight(cat, onOrbit).id, 'flight-16');
+  assert.equal(F.decideMode('', cat, onOrbit).mode, 'launch');
+  assert.equal(F.decideMode('', cat, onOrbit).flight.id, 'flight-16');
+  const nextAfterLiftoff = F.selectNextFlight(cat, onOrbit);
+  assert.equal(!nextAfterLiftoff || nextAfterLiftoff.flightNumber !== 16, true);
 });
 
 test('vehicles and news include the Dec 21 Flight 16 update', function () {
