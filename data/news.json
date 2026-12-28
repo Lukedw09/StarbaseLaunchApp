@@ -1,6 +1,90 @@
 {
   "items": [
     {
+      "date": "2026-12-23",
+      "title": "Video of the Starship 43 catch and first full recovery",
+      "summary": "SpaceX posted footage of Starship 43 being caught, completing the first full recovery of an orbital launch system on Flight 16.",
+      "sourceUrl": "https://x.com/SpaceX/status/2135780924340228108",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Video of Starship 43’s landing burn and catch",
+      "summary": "SpaceX shared video of Starship 43’s landing burn and catch on Flight 16.",
+      "sourceUrl": "https://x.com/SpaceX/status/2135780179980992920",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Video of Super Heavy Booster 23 returning for its catch",
+      "summary": "SpaceX posted video of Super Heavy Booster 23 returning to the pad at Starbase for its Flight 16 catch.",
+      "sourceUrl": "https://x.com/SpaceX/status/2135776521587409221",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Video of the Super Heavy booster catch on Flight 16",
+      "summary": "SpaceX shared footage of the Super Heavy booster being caught on Starship Flight 16.",
+      "sourceUrl": "https://x.com/SpaceX/status/2135775985538830724",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "SpaceX says humanity now has a fully reusable rocket",
+      "summary": "SpaceX said Starship Flight 16 marked the first time an orbital rocket was recovered in its entirety, calling that the breakthrough needed to make life multiplanetary.",
+      "sourceUrl": "https://x.com/SpaceX/status/2135491927021932996",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Flight 16 is the first full recovery of an orbital launch vehicle on the pad",
+      "summary": "SpaceX said Flight 16 marked the first time an orbital launch vehicle was fully recovered back on the launch pad, and congratulated the team.",
+      "sourceUrl": "https://x.com/SpaceX/status/2135462210201907359",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Mechazilla catches Starship on Flight 16",
+      "summary": "SpaceX said Mechazilla caught Starship as it returned to Starbase on Flight 16.",
+      "sourceUrl": "https://x.com/SpaceX/status/2135462114399494413",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Starship completes its deorbit burn ahead of the Starbase catch",
+      "summary": "SpaceX said Starship completed its deorbit burn and was on course to reenter Earth’s atmosphere ahead of a planned catch at Starbase in about an hour.",
+      "sourceUrl": "https://x.com/SpaceX/status/2135448007923401142",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Super Heavy moved off the pad ahead of Starship’s return",
+      "summary": "SpaceX said teams moved the Super Heavy booster from the pad overnight, clearing the way for Starship’s return.",
+      "sourceUrl": "https://x.com/SpaceX/status/2135446949251985744",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Booster 23 is the first V3 booster to launch and return for a catch",
+      "summary": "SpaceX posted liftoff and return footage of Super Heavy Booster 23, calling it the first V3 booster to launch and return for a catch.",
+      "sourceUrl": "https://x.com/SpaceX/status/2135169835537469642",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Starship begins a long coast in orbit after Flight 16",
+      "summary": "SpaceX said Starship was in a long coast around Earth for about 21 hours. It said all systems looked good, while noting options to end the mission early if needed.",
+      "sourceUrl": "https://x.com/SpaceX/status/2135141196024430752",
+      "sourceName": "@SpaceX on X"
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Starship deploys all 24 Starlink V3 satellites",
+      "summary": "SpaceX said payload deployment was complete and all 24 Starlink V3 satellites were in orbit.",
+      "sourceUrl": "https://x.com/SpaceX/status/2135140756843069584",
+      "sourceName": "@SpaceX on X"
+    },
+    {
       "date": "2026-12-21",
       "title": "Ship 43 reaches orbit on Flight 16",
       "summary": "SpaceX says Starship performed its orbital insertion burn and is now orbiting Earth, after teams confirmed a go for an approximately 275 km orbit.",
@@ -125,90 +209,6 @@
       "summary": "SpaceX says the booster meant for the first Starship launch from Florida is leaving the Port of Brownsville for Kennedy Space Center aboard its new transport ship, You'll Thank Me Later, which carries one stage per trip.",
       "sourceUrl": "https://www.spacex.com/updates",
       "sourceName": "SpaceX"
-    },
-    {
-      "date": "2026-12-06",
-      "title": "Starship 43 completes full-duration six-engine static fire",
-      "summary": "SpaceX fired all six Raptor engines on Starship 43 for a full-duration static fire test.",
-      "sourceUrl": "https://x.com/SpaceX/status/2129625872361525345",
-      "sourceName": "@SpaceX on X"
-    },
-    {
-      "date": "2026-12-05",
-      "title": "Super Heavy booster readied for trip to Florida",
-      "summary": "SpaceX showed a Super Heavy booster lying horizontally in the Starbase Gigabay as it gets ready to be shipped to Florida.",
-      "sourceUrl": "https://x.com/SpaceX/status/2129243969599254697",
-      "sourceName": "@SpaceX on X"
-    },
-    {
-      "date": "2026-12-04",
-      "title": "Starship 43 single-engine static fire simulates a deorbit burn",
-      "summary": "SpaceX lit a single Raptor on Starship 43 in a static fire meant to demonstrate the ship's deorbit burn.",
-      "sourceUrl": "https://x.com/SpaceX/status/2129052493070123304",
-      "sourceName": "@SpaceX on X"
-    },
-    {
-      "date": "2026-12-03",
-      "title": "SpaceX offers to buy state land around Starbase",
-      "summary": "SpaceX says it has submitted an offer to buy Texas Parks and Wildlife land around the Starbase launch site, with proceeds going toward a new state park and a proposed $5 million local parks grant program. The sale needs state approval with public comment, and Boca Chica Beach itself is not included and stays public.",
-      "sourceUrl": "https://www.spacex.com/updates",
-      "sourceName": "SpaceX"
-    },
-    {
-      "date": "2026-12-02",
-      "title": "SpaceX highlights community support for Starbase Louisiana",
-      "summary": "SpaceX said it is proud to support the people of Louisiana as it works to build Starbase Louisiana.",
-      "sourceUrl": "https://x.com/SpaceX/status/2128172114549014910",
-      "sourceName": "@SpaceX on X"
-    },
-    {
-      "date": "2026-11-20",
-      "title": "Raptor engines on Flight 15",
-      "summary": "SpaceX shared footage of the Raptor engines that powered both Super Heavy and Starship on Flight 15.",
-      "sourceUrl": "https://x.com/SpaceX/status/2123898539352756617",
-      "sourceName": "@SpaceX on X"
-    },
-    {
-      "date": "2026-11-20",
-      "title": "Production team poses with Starship 42",
-      "summary": "SpaceX posted a photo of members of the Starship production team with Ship 42 before its Flight 15 launch.",
-      "sourceUrl": "https://x.com/SpaceX/status/2123809508187078839",
-      "sourceName": "@SpaceX on X"
-    },
-    {
-      "date": "2026-11-19",
-      "title": "Flight 15 booster abort was a safe call, SpaceX says",
-      "summary": "SpaceX says the Super Heavy booster correctly ran a safe abort while heading back for a catch and splashed down off the coast of Starbase, with recovery teams on site right after. The post replied to Mexican agency PROFEPA's reports of debris reaching Playa Bagdad.",
-      "sourceUrl": "https://x.com/SpaceX/status/2123516375805379040",
-      "sourceName": "@SpaceX on X"
-    },
-    {
-      "date": "2026-11-17",
-      "title": "Video of the chopsticks catching Ship 42",
-      "summary": "SpaceX posted footage of the Starbase tower arms catching their first Starship. It says the tower catch is built for full, rapid reuse, with launches and landings from the same pad.",
-      "sourceUrl": "https://x.com/SpaceX/status/2122814338893332591",
-      "sourceName": "@SpaceX on X"
-    },
-    {
-      "date": "2026-11-16",
-      "title": "Onboard and tower views of the first ship catch",
-      "summary": "SpaceX released new video of Flight 15's return, including the view from Starship 42 on final approach and the view from Mechazilla as it caught the ship.",
-      "sourceUrl": "https://x.com/SpaceX/status/2122427170328883425",
-      "sourceName": "@SpaceX on X"
-    },
-    {
-      "date": "2026-11-14",
-      "title": "Ship 42 caught at the Pad 2 tower",
-      "summary": "SpaceX says Starship lifted off from Starbase on November 13 and, the next day, the tower arms caught the ship for the first time. The booster catch was aborted after boostback ended early.",
-      "sourceUrl": "https://www.spacex.com/launches/starship-flight-15",
-      "sourceName": "SpaceX"
-    },
-    {
-      "date": "2026-11-13",
-      "title": "Flight 15 lifts off from Pad 2",
-      "summary": "Spaceflight Now reported liftoff at {at:2026-11-13T22:47:00Z}, a booster divert offshore, and Ship 42 returning the next afternoon for the tower catch.",
-      "sourceUrl": "https://spaceflightnow.com/2026/11/13/live-coverage-starship-flight-15-attempts-to-recover-full-vehicle-in-double-launch-pad-catch/",
-      "sourceName": "Spaceflight Now"
     }
   ]
 }
