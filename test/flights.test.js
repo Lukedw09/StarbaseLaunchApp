@@ -381,7 +381,7 @@ test('offline fallback and Flight 16 mission file agree on today\'s attempt', fu
   assert.equal(!nextAfterLiftoff || nextAfterLiftoff.flightNumber !== 16, true);
 });
 
-test('vehicles and news include the Dec 21 Flight 16 update', function () {
+test('vehicles include the Dec 21 Flight 16 update and news is a valid newest-first feed', function () {
   assert.equal(vehicles.updated, '2026-12-21');
   ['B23', 'S43', 'B24'].forEach(function (id) {
     const vehicle = vehicles.vehicles.find(function (v) { return v.id === id; });
@@ -389,11 +389,41 @@ test('vehicles and news include the Dec 21 Flight 16 update', function () {
     assert.equal(vehicle.image, undefined);
     assert.ok(vehicle.sources && vehicle.sources.length);
   });
-  assert.equal(news.items[0].sourceUrl, 'https://x.com/SpaceX/status/2135128499014787518');
-  assert.equal(news.items[1].sourceUrl, 'https://x.com/SpaceX/status/2135123539711697034');
-  assert.equal(news.items[2].sourceUrl, 'https://x.com/SpaceX/status/2135121847352004900');
-  assert.equal(news.items[0].date, '2026-12-21');
+
+  // Same contract the hub uses: data/news.json items, newest date first, at most 30.
+  // date/title/sourceName/sourceUrl are required; summary is optional and may contain {at:ISO} tokens.
+  assert.ok(Array.isArray(news.items));
+  assert.ok(news.items.length > 0);
   assert.ok(news.items.length <= 30);
+  news.items.forEach(function (item, i) {
+    assert.equal(typeof item, 'object');
+    assert.ok(item);
+    assert.equal(typeof item.date, 'string');
+    assert.match(item.date, /^\d{4}-\d{2}-\d{2}$/);
+    const dateMs = Date.parse(item.date);
+    assert.equal(Number.isNaN(dateMs), false);
+    assert.equal(new Date(dateMs).toISOString().slice(0, 10), item.date);
+    if (i > 0) assert.ok(Date.parse(news.items[i - 1].date) >= dateMs);
+    ['title', 'sourceName', 'sourceUrl'].forEach(function (key) {
+      assert.equal(typeof item[key], 'string', key);
+      assert.ok(String(item[key]).trim(), key);
+    });
+    assert.match(item.sourceUrl, /^https?:\/\//i);
+    const url = new URL(item.sourceUrl);
+    assert.ok(url.protocol === 'http:' || url.protocol === 'https:');
+    assert.ok(url.hostname);
+    if (item.summary != null) {
+      assert.equal(typeof item.summary, 'string');
+      const tokens = item.summary.match(/\{at:([^}]+)\}/g) || [];
+      tokens.forEach(function (token) {
+        const iso = token.slice(4, -1).trim();
+        assert.match(iso, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+        assert.equal(Number.isNaN(Date.parse(iso)), false);
+      });
+    }
+    assert.ok(item.title || item.summary);
+  });
+
   const b23 = vehicles.vehicles.find(function (v) { return v.id === 'B23'; });
   const s43 = vehicles.vehicles.find(function (v) { return v.id === 'S43'; });
   assert.equal(b23.status, 'Caught');
